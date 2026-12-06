@@ -1,0 +1,3 @@
+D:/React/New folder/ba1-lite-cml/crypto/mls-rn/android/.cxx/Debug/661v4d2c/arm64-v8a/CMakeFiles/react-native-mls.dir
+D:/React/New folder/ba1-lite-cml/crypto/mls-rn/android/.cxx/Debug/661v4d2c/arm64-v8a/CMakeFiles/edit_cache.dir
+D:/React/New folder/ba1-lite-cml/crypto/mls-rn/android/.cxx/Debug/661v4d2c/arm64-v8a/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,42 @@
+# Unused until CPU virtualization can be enabled.
+# Auth now uses Express + SQLite (backend/data/app.sqlite). Do not start this file.
+
+services:
+  postgres:
+    image: postgres:16.6
+    environment:
+      POSTGRES_USER: mchat
+      POSTGRES_PASSWORD: mchat_dev_password
+      POSTGRES_DB: mchat
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mchat -d mchat"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  supertokens:
+    image: supertokens/supertokens-postgresql:12.2.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3567:3567"
+    environment:
+      POSTGRESQL_CONNECTION_URI: postgresql://mchat:mchat_dev_password@postgres:5432/mchat
+      API_KEYS: ${SUPERTOKENS_API_KEY:-mchat-dev-supertokens-api-key}
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "bash -c 'exec 3<>/dev/tcp/127.0.0.1/3567 && printf \"GET /hello HTTP/1.1\\r\\nhost: 127.0.0.1\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && timeout 2 cat <&3 | grep -q Hello'",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  pgdata:

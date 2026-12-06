@@ -1,0 +1,46 @@
+const LANGUAGE_CODES = [
+  "zh",
+  "en",
+  "fr",
+  "pt",
+  "es",
+  "ja",
+  "tr",
+  "ru",
+  "ar",
+  "ko",
+  "th",
+  "it",
+  "de",
+  "vi",
+  "ms",
+  "id",
+  "tl",
+  "hi",
+  "zh-Hant",
+  "pl",
+  "cs",
+  "nl",
+  "km",
+  "my",
+  "fa",
+  "gu",
+  "ur",
+  "te",
+  "mr",
+  "he",
+  "bn",
+  "ta",
+  "uk",
+  "bo",
+  "kk",
+  "mn",
+  "ug",
+  "yue",
+] as const;
+
+const SUPPORTED = new Set<string>(LANGUAGE_CODES);
+
+export function isSupportedLang(code: string): boolean {
+  return SUPPORTED.has(code);
+}

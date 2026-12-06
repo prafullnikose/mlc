@@ -1,0 +1,9 @@
+{
+  "name": "multilingual-chat",
+  "private": true,
+  "scripts": {
+    "backend": "npm --prefix backend run dev",
+    "web": "npm --prefix app run web",
+    "app": "npm --prefix app start"
+  }
+}

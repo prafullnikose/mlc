@@ -1,0 +1,27 @@
+# Everything here is recreated on a new machine. Nothing hand-written is ignored.
+
+# Installed by `npm install`
+node_modules/
+
+# TypeScript build output (`outDir` in tsconfig.json)
+dist/
+*.tsbuildinfo
+
+# Local SQLite database. src/db.ts creates the file and tables on first start.
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.sqlite-journal
+
+# Logs written while running
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local secrets: not regenerable, but must never be committed.
+# Recreate on a new machine with: cp .env.example .env  (then fill in values)
+.env
+.env.local

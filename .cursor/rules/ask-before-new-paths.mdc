@@ -1,0 +1,10 @@
+---
+description: Ask before creating a repo, folder, or anything outside this workspace
+alwaysApply: true
+---
+
+# Ask before new paths
+
+Never create a git repository, a new top-level folder, or any file or folder outside this workspace (including another drive) unless the user explicitly asks for that path in the current conversation.
+
+If the task seems to need one, stop and ask before running git init, mkdir, or any write outside the workspace.

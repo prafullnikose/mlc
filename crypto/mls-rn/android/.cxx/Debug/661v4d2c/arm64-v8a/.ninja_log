@@ -1,0 +1,5 @@
+# ninja log v5
+2	38131	8177529103704341	CMakeFiles/react-native-mls.dir/D_/React/New_folder/ba1-lite-cml/crypto/mls-rn/cpp/react-native-mls.cpp.o	b219c543457f6345
+2060	41558	8177529137762734	CMakeFiles/react-native-mls.dir/cpp-adapter.cpp.o	f8d0b8916ac8bdf2
+1254	54731	8177529269123627	CMakeFiles/react-native-mls.dir/D_/React/New_folder/ba1-lite-cml/crypto/mls-rn/cpp/generated/mls_core.cpp.o	f8f867876754a286
+54732	61916	8177529339327704	../../../../build/intermediates/cxx/Debug/661v4d2c/obj/arm64-v8a/libreact-native-mls.so	9bcf8ef1ec3c65a6
