@@ -1,13 +1,18 @@
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
+import { Avatar } from "../components/ui/Avatar";
+import { PrimaryButton } from "../components/ui/Buttons";
+import { Screen } from "../components/ui/Screen";
+import { ErrorText, TextField } from "../components/ui/TextField";
 import { searchUser, sendRequest } from "../lib/api";
 import type { SearchResult } from "../lib/types";
 import { AuthLoading, useRequireAuth } from "../lib/useRequireAuth";
-import { colors, webText } from "../lib/theme";
+import { useTheme, webText } from "../lib/theme";
 
 export default function FindScreen() {
   const router = useRouter();
+  const colors = useTheme();
   const { me, ready } = useRequireAuth("find");
   const [username, setUsername] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -67,144 +72,82 @@ export default function FindScreen() {
   const connected = found?.relation === "connected";
 
   return (
-    <View style={styles.page}>
-      <View style={styles.content}>
-        <Text style={[styles.lead, webText]}>
-          Enter an exact username. If they exist, you can send a request. A chat opens only after they accept.
-        </Text>
-        <Text style={styles.label}>Username</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="@username"
-          placeholderTextColor={colors.muted}
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoFocus
-          value={username}
-          onChangeText={(value) => {
-            setUsername(value);
-            setFound(null);
-            setError(null);
-          }}
-          onSubmitEditing={() => {
-            void onSearch();
-          }}
-          returnKeyType="search"
-        />
-        {error ? <Text style={styles.error}>{error}</Text> : null}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Search"
-          style={[styles.button, (busy || !username.trim()) && styles.buttonDisabled]}
-          disabled={busy || !username.trim()}
-          onPress={() => {
-            void onSearch();
-          }}
-        >
-          <Text style={styles.buttonText}>{busy && !found ? "Searching…" : "Search"}</Text>
-        </Pressable>
+    <Screen scroll>
+      <Text style={[styles.lead, { color: colors.muted }, webText]}>
+        Enter an exact username. If they exist, you can send a request. A chat opens only after they
+        accept.
+      </Text>
+      <TextField
+        label="Username"
+        placeholder="@username"
+        autoCapitalize="none"
+        autoCorrect={false}
+        autoFocus
+        value={username}
+        onChangeText={(value) => {
+          setUsername(value);
+          setFound(null);
+          setError(null);
+        }}
+        onSubmitEditing={() => {
+          void onSearch();
+        }}
+        returnKeyType="search"
+      />
+      <ErrorText>{error}</ErrorText>
+      <PrimaryButton
+        label={busy && !found ? "Searching…" : "Search"}
+        accessibilityLabel="Search"
+        disabled={busy || !username.trim()}
+        onPress={() => {
+          void onSearch();
+        }}
+      />
 
-        {found ? (
-          <View style={styles.result}>
-            <Text style={styles.resultName}>@{found.username}</Text>
-            {canSend ? (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Send request"
-                style={[styles.button, busy && styles.buttonDisabled]}
-                disabled={busy}
-                onPress={() => {
-                  void onSendRequest();
-                }}
-              >
-                <Text style={styles.buttonText}>{busy ? "Sending…" : "Send request"}</Text>
-              </Pressable>
-            ) : null}
-            {alreadySent ? (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Request sent"
-                style={[styles.button, styles.buttonDisabled]}
-                disabled
-              >
-                <Text style={styles.buttonText}>Request sent</Text>
-              </Pressable>
-            ) : null}
-            {connected ? (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Open chat"
-                style={styles.button}
-                onPress={onOpenChat}
-              >
-                <Text style={styles.buttonText}>Open chat</Text>
-              </Pressable>
-            ) : null}
+      {found ? (
+        <View style={[styles.result, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <View style={styles.resultHeader}>
+            <Avatar name={found.username} />
+            <Text style={[styles.resultName, { color: colors.text }]} numberOfLines={1}>
+              @{found.username}
+            </Text>
           </View>
-        ) : null}
-      </View>
-    </View>
+          {canSend ? (
+            <PrimaryButton
+              label={busy ? "Sending…" : "Send request"}
+              accessibilityLabel="Send request"
+              disabled={busy}
+              onPress={() => {
+                void onSendRequest();
+              }}
+            />
+          ) : null}
+          {alreadySent ? <PrimaryButton label="Request sent" disabled onPress={() => undefined} /> : null}
+          {connected ? <PrimaryButton label="Open chat" onPress={onOpenChat} /> : null}
+        </View>
+      ) : null}
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  page: {
-    flex: 1,
-    backgroundColor: colors.bg,
-    padding: 24,
-  },
-  content: {
-    width: "100%",
-    maxWidth: 520,
-    alignSelf: "center",
-    gap: 12,
-  },
   lead: {
-    color: colors.muted,
     lineHeight: 22,
-  },
-  label: {
-    color: colors.muted,
-    fontSize: 13,
-    fontWeight: "600",
-  },
-  input: {
-    backgroundColor: colors.card,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 12,
-    color: colors.text,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 16,
-  },
-  button: {
-    backgroundColor: colors.accent,
-    borderRadius: 12,
-    paddingVertical: 14,
-    alignItems: "center",
-  },
-  buttonDisabled: {
-    opacity: 0.45,
-  },
-  buttonText: {
-    color: colors.accentText,
-    fontWeight: "700",
-  },
-  error: {
-    color: colors.danger,
   },
   result: {
     marginTop: 8,
-    backgroundColor: colors.card,
-    borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 16,
-    gap: 12,
+    gap: 14,
+  },
+  resultHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
   },
   resultName: {
-    color: colors.text,
+    flex: 1,
     fontSize: 20,
     fontWeight: "700",
   },

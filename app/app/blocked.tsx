@@ -1,12 +1,16 @@
 import { useCallback, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 import { useFocusEffect } from "expo-router";
+import { Avatar } from "../components/ui/Avatar";
+import { SecondaryButton } from "../components/ui/Buttons";
+import { EmptyState } from "../components/ui/ListParts";
 import { getBlocked, unblockUser } from "../lib/api";
 import type { BlockedUser } from "../lib/types";
 import { AuthLoading, useRequireAuth } from "../lib/useRequireAuth";
-import { colors, webText } from "../lib/theme";
+import { useTheme, webText } from "../lib/theme";
 
 export default function BlockedScreen() {
+  const colors = useTheme();
   const { me, ready } = useRequireAuth("blocked");
   const [users, setUsers] = useState<BlockedUser[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -46,86 +50,68 @@ export default function BlockedScreen() {
   }
 
   return (
-    <ScrollView style={styles.scroll} contentContainerStyle={styles.page}>
-      <Text style={[styles.lead, webText]}>
-        Blocked accounts cannot send you requests or messages. Unblocking does not reopen a chat —
-        they need to send a request again.
-      </Text>
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-      {users.length === 0 ? (
-        <Text style={[styles.empty, webText]}>No blocked accounts.</Text>
-      ) : (
-        users.map((item) => (
-          <View key={item.username} style={styles.card}>
-            <Text style={styles.name}>@{item.username}</Text>
-            <Pressable
-              accessibilityRole="button"
+    <View style={[styles.page, { backgroundColor: colors.bg }]}>
+      {error ? <Text style={[styles.error, { color: colors.danger }, webText]}>{error}</Text> : null}
+      <FlatList
+        data={users}
+        keyExtractor={(item) => item.username}
+        ListHeaderComponent={
+          <Text style={[styles.lead, { color: colors.muted }, webText]}>
+            Blocked accounts cannot send you requests or messages. Unblocking does not reopen a chat —
+            they need to send a request again.
+          </Text>
+        }
+        ListEmptyComponent={<EmptyState title="No blocked accounts" />}
+        renderItem={({ item }) => (
+          <View style={[styles.row, { borderBottomColor: colors.border }]}>
+            <Avatar name={item.username} size={44} />
+            <Text style={[styles.name, { color: colors.text }]} numberOfLines={1}>
+              @{item.username}
+            </Text>
+            <SecondaryButton
+              label={busyName === item.username ? "Unblocking…" : "Unblock"}
               accessibilityLabel={`Unblock ${item.username}`}
-              style={[styles.button, busyName === item.username && styles.buttonDisabled]}
               disabled={busyName === item.username}
+              style={styles.button}
               onPress={() => {
                 void onUnblock(item.username);
               }}
-            >
-              <Text style={styles.buttonText}>
-                {busyName === item.username ? "Unblocking…" : "Unblock"}
-              </Text>
-            </Pressable>
+            />
           </View>
-        ))
-      )}
-    </ScrollView>
+        )}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: {
-    flex: 1,
-    backgroundColor: colors.bg,
-  },
   page: {
-    padding: 24,
-    gap: 12,
-    maxWidth: 520,
-    width: "100%",
-    alignSelf: "center",
+    flex: 1,
   },
   lead: {
-    color: colors.muted,
-    lineHeight: 22,
-  },
-  empty: {
-    color: colors.muted,
-    lineHeight: 22,
-    marginTop: 8,
+    padding: 16,
+    lineHeight: 20,
+    fontSize: 13,
   },
   error: {
-    color: colors.danger,
+    paddingHorizontal: 16,
+    paddingTop: 12,
   },
-  card: {
-    backgroundColor: colors.card,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 12,
-    padding: 16,
-    gap: 12,
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
   },
   name: {
-    color: colors.text,
-    fontSize: 18,
-    fontWeight: "700",
+    flex: 1,
+    fontSize: 16,
+    fontWeight: "600",
   },
   button: {
-    backgroundColor: colors.accent,
-    borderRadius: 12,
-    paddingVertical: 12,
-    alignItems: "center",
-  },
-  buttonDisabled: {
-    opacity: 0.45,
-  },
-  buttonText: {
-    color: colors.accentText,
-    fontWeight: "700",
+    paddingVertical: 8,
+    paddingHorizontal: 16,
   },
 });

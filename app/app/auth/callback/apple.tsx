@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { completeAppleSignIn } from "../../../lib/auth/apple";
-import { colors } from "../../../lib/theme";
+import { useTheme } from "../../../lib/theme";
 
 export default function AppleCallbackScreen() {
   const router = useRouter();
+  const colors = useTheme();
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -28,13 +29,13 @@ export default function AppleCallbackScreen() {
   }, [router]);
 
   return (
-    <View style={styles.center}>
+    <View style={[styles.center, { backgroundColor: colors.bg }]}>
       {error ? (
-        <Text style={styles.error}>{error}</Text>
+        <Text style={[styles.error, { color: colors.danger }]}>{error}</Text>
       ) : (
         <>
           <ActivityIndicator color={colors.accent} />
-          <Text style={styles.muted}>Finishing Apple sign-in…</Text>
+          <Text style={{ color: colors.muted }}>Finishing Apple sign-in…</Text>
         </>
       )}
     </View>
@@ -49,11 +50,7 @@ const styles = StyleSheet.create({
     gap: 12,
     padding: 24,
   },
-  muted: {
-    color: colors.muted,
-  },
   error: {
-    color: colors.danger,
     textAlign: "center",
   },
 });

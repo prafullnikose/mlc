@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 import { getMe } from "./api";
 import { doesSessionExist } from "./session";
 import type { Me } from "./types";
-import { colors } from "./theme";
+import { useTheme } from "./theme";
 
 type Screen =
   | "home"
@@ -16,6 +16,7 @@ type Screen =
   | "chats"
   | "blocked"
   | "settings"
+  | "language"
   | "groups"
   | "group"
   | "group-members";
@@ -39,19 +40,7 @@ export function useRequireAuth(screen: Screen) {
         if (cancelled) {
           return;
         }
-        if (
-          (screen === "home" ||
-            screen === "chat" ||
-            screen === "find" ||
-            screen === "requests" ||
-            screen === "chats" ||
-            screen === "blocked" ||
-            screen === "settings" ||
-            screen === "groups" ||
-            screen === "group" ||
-            screen === "group-members") &&
-          !profile.username
-        ) {
+        if (screen !== "username" && screen !== "connect" && !profile.username) {
           router.replace("/connect");
           return;
         }
@@ -83,10 +72,11 @@ export function useRequireAuth(screen: Screen) {
 }
 
 export function AuthLoading() {
+  const colors = useTheme();
   return (
-    <View style={styles.center}>
+    <View style={[styles.center, { backgroundColor: colors.bg }]}>
       <ActivityIndicator color={colors.accent} />
-      <Text style={styles.muted}>Checking session…</Text>
+      <Text style={{ color: colors.muted }}>Checking session…</Text>
     </View>
   );
 }
@@ -94,12 +84,8 @@ export function AuthLoading() {
 const styles = StyleSheet.create({
   center: {
     flex: 1,
-    backgroundColor: colors.bg,
     alignItems: "center",
     justifyContent: "center",
     gap: 12,
-  },
-  muted: {
-    color: colors.muted,
   },
 });

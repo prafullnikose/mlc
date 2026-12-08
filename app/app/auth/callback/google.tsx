@@ -4,10 +4,11 @@ import { useRouter } from "expo-router";
 import { getMe } from "../../../lib/api";
 import { completeGoogleSignIn } from "../../../lib/auth/google";
 import { doesSessionExist } from "../../../lib/session";
-import { colors } from "../../../lib/theme";
+import { useTheme } from "../../../lib/theme";
 
 export default function GoogleCallbackScreen() {
   const router = useRouter();
+  const colors = useTheme();
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -36,10 +37,10 @@ export default function GoogleCallbackScreen() {
   }, [router]);
 
   return (
-    <View style={styles.center}>
+    <View style={[styles.center, { backgroundColor: colors.bg }]}>
       {error ? (
         <>
-          <Text style={styles.error}>{error}</Text>
+          <Text style={[styles.error, { color: colors.danger }]}>{error}</Text>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Continue"
@@ -48,13 +49,13 @@ export default function GoogleCallbackScreen() {
               router.replace(signedIn ? "/" : "/sign-in");
             }}
           >
-            <Text style={styles.continue}>Continue</Text>
+            <Text style={[styles.continue, { color: colors.accent }]}>Continue</Text>
           </Pressable>
         </>
       ) : (
         <>
           <ActivityIndicator color={colors.accent} />
-          <Text style={styles.muted}>Finishing Google sign-in…</Text>
+          <Text style={{ color: colors.muted }}>Finishing Google sign-in…</Text>
         </>
       )}
     </View>
@@ -69,15 +70,10 @@ const styles = StyleSheet.create({
     gap: 12,
     padding: 24,
   },
-  muted: {
-    color: colors.muted,
-  },
   error: {
-    color: colors.danger,
     textAlign: "center",
   },
   continue: {
-    color: colors.accent,
     fontWeight: "700",
     marginTop: 8,
   },

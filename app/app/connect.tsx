@@ -1,13 +1,34 @@
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { PhoneLinkForm } from "../components/PhoneLinkForm";
+import { PrimaryButton, SecondaryButton } from "../components/ui/Buttons";
+import { Screen } from "../components/ui/Screen";
+import { ErrorText } from "../components/ui/TextField";
 import { startGoogleLink } from "../lib/auth/google";
 import { AuthLoading, useRequireAuth } from "../lib/useRequireAuth";
-import { colors, webText } from "../lib/theme";
+import { useTheme, webText } from "../lib/theme";
+
+function MethodRow({ glyph, title, status }: { glyph: string; title: string; status: string }) {
+  const colors = useTheme();
+  return (
+    <View style={styles.methodRow}>
+      <View style={[styles.methodIcon, { backgroundColor: colors.card }]}>
+        <Text style={[styles.methodGlyph, { color: colors.accent }]}>{glyph}</Text>
+      </View>
+      <View style={styles.methodText}>
+        <Text style={[styles.methodTitle, { color: colors.text }]}>{title}</Text>
+        <Text style={[styles.methodStatus, { color: colors.muted }]} numberOfLines={1}>
+          {status}
+        </Text>
+      </View>
+    </View>
+  );
+}
 
 export default function ConnectScreen() {
   const router = useRouter();
+  const colors = useTheme();
   const { me, ready } = useRequireAuth("connect");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -30,137 +51,108 @@ export default function ConnectScreen() {
   }
 
   return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-      <View style={styles.content}>
-        <Text style={[styles.lead, webText]}>
-          Optionally link another sign-in method to this account. You can skip and add it later from Home.
-        </Text>
+    <Screen scroll contentStyle={styles.content}>
+      <Text style={[styles.title, { color: colors.text }, webText]}>Connect your accounts</Text>
+      <Text style={[styles.lead, { color: colors.muted }, webText]}>
+        Optionally link another sign-in method to this account. You can skip and add it later from
+        Settings.
+      </Text>
 
-        {!me.linked.google ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Add Google"
-            style={[styles.button, (!me.configured.google || busy) && styles.buttonDisabled]}
-            disabled={!me.configured.google || busy}
-            onPress={onAddGoogle}
-          >
-            <Text style={[styles.buttonText, webText]}>
-              {busy ? "Opening Google…" : me.configured.google ? "Add Google" : "Google is not configured"}
-            </Text>
-          </Pressable>
-        ) : (
-          <Text style={styles.status}>
-            {me.googleEmail ? `Google ${me.googleEmail} is connected.` : "Google is connected."}
-          </Text>
-        )}
+      <MethodRow
+        glyph="G"
+        title="Google"
+        status={
+          me.linked.google
+            ? (me.googleEmail ?? "Connected")
+            : me.configured.google
+              ? "Not linked"
+              : "Not configured"
+        }
+      />
+      {!me.linked.google ? (
+        <PrimaryButton
+          label={busy ? "Opening Google…" : me.configured.google ? "Add Google" : "Google is not configured"}
+          accessibilityLabel="Add Google"
+          disabled={!me.configured.google || busy}
+          onPress={() => {
+            void onAddGoogle();
+          }}
+        />
+      ) : null}
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Add Apple"
-          style={[styles.button, styles.secondary, styles.buttonDisabled]}
-          disabled
-        >
-          <Text style={[styles.buttonText, styles.secondaryText, webText]}>
-            Add Apple (not configured)
-          </Text>
-        </Pressable>
+      <MethodRow glyph="A" title="Apple" status="Not configured" />
 
-        {!me.linked.phone ? (
-          <>
-            <Text style={styles.label}>Add a phone number</Text>
-            <PhoneLinkForm onLinked={() => router.replace("/username")} />
-          </>
-        ) : (
-          <Text style={styles.status}>Phone {me.phoneE164} is connected.</Text>
-        )}
+      <MethodRow
+        glyph="☎"
+        title="Phone"
+        status={me.linked.phone ? (me.phoneE164 ?? "Connected") : "Not linked"}
+      />
+      {!me.linked.phone ? <PhoneLinkForm onLinked={() => router.replace("/username")} /> : null}
 
-        {error ? <Text style={styles.error}>{error}</Text> : null}
+      <ErrorText>{error}</ErrorText>
 
-        {me.linked.google || me.linked.apple ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Submit"
-            style={styles.button}
-            disabled={busy}
-            onPress={() => router.replace("/username")}
-          >
-            <Text style={[styles.buttonText, webText]}>Submit</Text>
-          </Pressable>
-        ) : (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Skip"
-            style={[styles.button, styles.ghost]}
-            disabled={busy}
-            onPress={() => router.replace("/username")}
-          >
-            <Text style={[styles.buttonText, styles.ghostText, webText]}>Skip for now</Text>
-          </Pressable>
-        )}
-      </View>
-    </ScrollView>
+      {me.linked.google || me.linked.apple ? (
+        <PrimaryButton
+          label="Submit"
+          disabled={busy}
+          onPress={() => router.replace("/username")}
+          style={styles.cta}
+        />
+      ) : (
+        <SecondaryButton
+          label="Skip for now"
+          accessibilityLabel="Skip"
+          disabled={busy}
+          onPress={() => router.replace("/username")}
+          style={styles.cta}
+        />
+      )}
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  page: {
-    flex: 1,
-    backgroundColor: colors.bg,
-  },
-  scroll: {
-    flexGrow: 1,
-    padding: 24,
-  },
   content: {
-    width: "100%",
-    maxWidth: 520,
-    alignSelf: "center",
-    gap: 12,
+    paddingTop: 48,
+    gap: 16,
   },
-  lead: {
-    color: colors.muted,
-    lineHeight: 22,
-  },
-  label: {
-    color: colors.muted,
-    fontSize: 13,
-    fontWeight: "600",
-    marginTop: 8,
-  },
-  status: {
-    color: colors.text,
-  },
-  button: {
-    backgroundColor: colors.accent,
-    borderRadius: 12,
-    paddingVertical: 14,
-    alignItems: "center",
-  },
-  buttonDisabled: {
-    opacity: 0.45,
-  },
-  buttonText: {
-    color: colors.accentText,
+  title: {
+    fontSize: 26,
     fontWeight: "700",
   },
-  secondary: {
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
+  lead: {
+    lineHeight: 22,
+    fontSize: 15,
   },
-  secondaryText: {
-    color: colors.text,
+  methodRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+    marginTop: 4,
   },
-  ghost: {
-    backgroundColor: "transparent",
-    borderWidth: 1,
-    borderColor: colors.border,
+  methodIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  methodGlyph: {
+    fontSize: 20,
+    fontWeight: "700",
+  },
+  methodText: {
+    flex: 1,
+    gap: 2,
+  },
+  methodTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  methodStatus: {
+    fontSize: 13,
+  },
+  cta: {
     marginTop: 8,
-  },
-  ghostText: {
-    color: colors.text,
-  },
-  error: {
-    color: colors.danger,
   },
 });

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
-import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from "expo-router";
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { ApiError, getGroup } from "../lib/api";
 import type { GroupMember } from "../lib/types";
 import { AuthLoading, useRequireAuth } from "../lib/useRequireAuth";
 import { connectChat, type IncomingChatMessage, type SocketStatus } from "../lib/socket";
-import { colors, webText } from "../lib/theme";
+import { chatKey, recordMessage, setActiveConversation } from "../lib/chatStore";
+import { useTheme, webText } from "../lib/theme";
 import {
   getTranslateStatus,
   subscribeTranslateStatus,
@@ -14,6 +15,8 @@ import {
 } from "../lib/translate/engine";
 import { getPreferredLang } from "../lib/translate/prefs";
 import { useKeyboardInset } from "../lib/useKeyboardInset";
+import { Bubble, ChatHeaderTitle, Composer } from "../components/chat/ChatParts";
+import { OverflowMenu } from "../components/ui/Dialogs";
 
 type ChatLine = {
   id: string;
@@ -53,7 +56,7 @@ function modelBannerText(current: TranslateStatus): string | null {
 
 export default function GroupChatScreen() {
   const router = useRouter();
-  const navigation = useNavigation();
+  const colors = useTheme();
   const params = useLocalSearchParams<{ id?: string | string[]; name?: string | string[] }>();
   const groupId = firstParam(params.id).trim();
   const paramName = firstParam(params.name).trim();
@@ -73,8 +76,10 @@ export default function GroupChatScreen() {
   const namesRef = useRef<Record<string, string>>({});
   const bottomInset = useKeyboardInset();
 
-  groupIdRef.current = groupId;
-  myLangRef.current = myLang;
+  useEffect(() => {
+    groupIdRef.current = groupId;
+    myLangRef.current = myLang;
+  }, [groupId, myLang]);
 
   const rememberNames = useCallback((members: GroupMember[]) => {
     for (const member of members) {
@@ -109,12 +114,16 @@ export default function GroupChatScreen() {
     useCallback(() => {
       void getPreferredLang().then(setMyLang);
       void loadGroup();
-    }, [loadGroup])
+      if (!groupId) {
+        return;
+      }
+      // Messages arriving while this group is open are not counted as unread.
+      setActiveConversation(chatKey.group(groupId));
+      return () => {
+        setActiveConversation(null);
+      };
+    }, [loadGroup, groupId])
   );
-
-  useEffect(() => {
-    navigation.setOptions({ title: groupName || "Group" });
-  }, [navigation, groupName]);
 
   useEffect(() => subscribeTranslateStatus(setModelStatus), []);
 
@@ -201,18 +210,20 @@ export default function GroupChatScreen() {
       setError("Not connected. Everyone in the group needs to be online.");
       return;
     }
+    const ts = Date.now();
     const line: ChatLine = {
-      id: `${Date.now()}-mine-${Math.random()}`,
+      id: `${ts}-mine-${Math.random()}`,
       from: me?.internalId ?? "me",
       fromName: me?.username ?? "me",
       text,
       displayText: text,
-      ts: Date.now(),
+      ts,
       mine: true,
       lang: myLang,
       status: "ready",
     };
     setMessages((prev) => [...prev, line]);
+    void recordMessage(chatKey.group(groupId), { text, ts, mine: true });
     setDraft("");
     setError(null);
   }
@@ -227,30 +238,33 @@ export default function GroupChatScreen() {
   const modelBanner = modelBannerText(modelStatus);
   const memberLabel = memberCount === 1 ? "1 member" : `${memberCount} members`;
 
+  function openMembers() {
+    router.push({
+      pathname: "/group-members",
+      params: { id: groupId, name: title },
+    });
+  }
+
   return (
-    <View style={[styles.page, { paddingBottom: bottomInset }]}>
-      <View style={styles.header}>
-        <View style={styles.headerRow}>
-          <Text style={styles.title}>{title}</Text>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Open group members"
-            style={styles.membersButton}
-            onPress={() =>
-              router.push({
-                pathname: "/group-members",
-                params: { id: groupId, name: title },
-              })
-            }
-          >
-            <Text style={styles.membersText}>Members</Text>
-          </Pressable>
-        </View>
-        <Text style={styles.status}>
-          {statusLabel} · {memberLabel} · you are {me.username ? `@${me.username}` : me.internalId}
+    <View style={[styles.page, { backgroundColor: colors.wallpaper }]}>
+      <Stack.Screen
+        options={{
+          headerTitle: () => (
+            <ChatHeaderTitle
+              title={title}
+              subtitle={`${statusLabel} · ${memberLabel}`}
+              avatarName={title}
+              onPress={openMembers}
+            />
+          ),
+          headerRight: () => <OverflowMenu items={[{ label: "Members", onPress: openMembers }]} />,
+        }}
+      />
+      {modelBanner ? (
+        <Text style={[styles.banner, { backgroundColor: colors.card, color: colors.muted }]}>
+          {modelBanner}
         </Text>
-        {modelBanner ? <Text style={styles.status}>{modelBanner}</Text> : null}
-      </View>
+      ) : null}
 
       <FlatList
         ref={listRef}
@@ -260,45 +274,30 @@ export default function GroupChatScreen() {
         keyExtractor={(item) => item.id}
         onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
         ListEmptyComponent={
-          <Text style={[styles.empty, webText]}>
+          <Text style={[styles.empty, { color: colors.muted, backgroundColor: colors.card }, webText]}>
             Messages stay in this session only. Everyone in the group must be online.
           </Text>
         }
         renderItem={({ item }) => (
-          <View style={[styles.bubble, item.mine ? styles.mine : styles.theirs]}>
-            {item.mine ? null : <Text style={styles.sender}>@{item.fromName}</Text>}
-            <Text style={[styles.bubbleText, webText]}>
-              {item.status === "translating" ? "Translating…" : item.displayText}
-            </Text>
-            {item.status === "failed" ? (
-              <Text style={styles.note}>Could not translate. Showing original.</Text>
-            ) : null}
-          </View>
+          <Bubble
+            text={item.status === "translating" ? "Translating…" : item.displayText}
+            ts={item.ts}
+            mine={item.mine}
+            sender={item.mine ? undefined : item.fromName}
+            note={item.status === "failed" ? "Could not translate. Showing original." : null}
+          />
         )}
       />
 
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
 
-      <View style={styles.composer}>
-        <TextInput
-          style={[styles.input, styles.composerInput]}
-          placeholder="Message"
-          placeholderTextColor={colors.muted}
-          value={draft}
-          onChangeText={setDraft}
-          onSubmitEditing={onSend}
-          returnKeyType="send"
-        />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Send message"
-          style={[styles.send, (!draft.trim() || status !== "open") && styles.sendDisabled]}
-          disabled={!draft.trim() || status !== "open"}
-          onPress={onSend}
-        >
-          <Text style={styles.sendText}>Send</Text>
-        </Pressable>
-      </View>
+      <Composer
+        value={draft}
+        onChangeText={setDraft}
+        onSend={onSend}
+        disabled={!draft.trim() || status !== "open"}
+        bottomInset={bottomInset}
+      />
     </View>
   );
 }
@@ -306,125 +305,34 @@ export default function GroupChatScreen() {
 const styles = StyleSheet.create({
   page: {
     flex: 1,
-    backgroundColor: colors.bg,
   },
-  header: {
+  banner: {
     paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 8,
-    gap: 4,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-  },
-  headerRow: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    justifyContent: "space-between",
-    gap: 12,
-  },
-  title: {
-    color: colors.text,
-    fontSize: 20,
-    fontWeight: "700",
-    flexShrink: 1,
-  },
-  membersButton: {
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 10,
     paddingVertical: 6,
-    paddingHorizontal: 12,
-  },
-  membersText: {
-    color: colors.text,
-    fontWeight: "700",
-  },
-  input: {
-    backgroundColor: colors.card,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 12,
-    color: colors.text,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 16,
-  },
-  status: {
-    color: colors.muted,
-    fontSize: 13,
+    fontSize: 12,
+    textAlign: "center",
   },
   list: {
     flex: 1,
   },
   listContent: {
-    padding: 16,
-    gap: 8,
+    padding: 12,
+    gap: 6,
     flexGrow: 1,
     justifyContent: "flex-end",
   },
   empty: {
-    color: colors.muted,
-    lineHeight: 22,
-  },
-  bubble: {
-    maxWidth: "80%",
-    borderRadius: 14,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-  },
-  mine: {
-    alignSelf: "flex-end",
-    backgroundColor: colors.accent,
-  },
-  theirs: {
-    alignSelf: "flex-start",
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  sender: {
-    color: colors.muted,
-    fontSize: 12,
-    fontWeight: "600",
-    marginBottom: 4,
-  },
-  bubbleText: {
-    color: colors.text,
-    fontSize: 16,
-    lineHeight: 22,
-  },
-  note: {
-    color: colors.muted,
-    fontSize: 12,
-    marginTop: 6,
+    alignSelf: "center",
+    textAlign: "center",
+    lineHeight: 20,
+    fontSize: 13,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 10,
+    overflow: "hidden",
   },
   error: {
-    color: colors.danger,
     paddingHorizontal: 16,
-    paddingBottom: 8,
-  },
-  composer: {
-    flexDirection: "row",
-    gap: 10,
-    padding: 16,
-    alignItems: "center",
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
-  composerInput: {
-    flex: 1,
-  },
-  send: {
-    backgroundColor: colors.accent,
-    borderRadius: 12,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-  },
-  sendDisabled: {
-    opacity: 0.45,
-  },
-  sendText: {
-    color: colors.accentText,
-    fontWeight: "700",
+    paddingBottom: 6,
   },
 });

@@ -1,11 +1,15 @@
 import { useRef, useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { StyleSheet, Text } from "react-native";
 import { useRouter } from "expo-router";
+import { PrimaryButton, SecondaryButton } from "../components/ui/Buttons";
+import { Screen } from "../components/ui/Screen";
+import { ErrorText, TextField } from "../components/ui/TextField";
 import { consumePhoneCode, sendPhoneCode, toE164 } from "../lib/auth/phone";
-import { colors, webText } from "../lib/theme";
+import { useTheme, webText } from "../lib/theme";
 
 export default function PhoneScreen() {
   const router = useRouter();
+  const colors = useTheme();
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
   const [challenge, setChallenge] = useState<{ challengeId: string } | null>(null);
@@ -49,90 +53,96 @@ export default function PhoneScreen() {
   }
 
   return (
-    <View style={styles.page}>
-      <Text style={[styles.lead, webText]}>
-        Phone is optional. With SMS_PROVIDER=console, the OTP appears in the backend terminal.
+    <Screen scroll contentStyle={styles.content}>
+      <Text style={[styles.title, { color: colors.text }, webText]}>
+        {challenge ? "Verify your number" : "Enter your phone number"}
       </Text>
-      <TextInput
-        style={styles.input}
+      <Text style={[styles.lead, { color: colors.muted }, webText]}>
+        {challenge
+          ? `We sent a 6-digit code to ${phone.trim()}. Enter it below.`
+          : "Include your country code, for example +91 98XXXXXXXX. We will text you a verification code."}
+      </Text>
+      {__DEV__ && !challenge ? (
+        <Text style={[styles.devNote, { color: colors.muted }, webText]}>
+          Dev: with SMS_PROVIDER=console the code is printed in the backend terminal.
+        </Text>
+      ) : null}
+
+      <TextField
+        label="Phone number"
         placeholder="+91 98XXXXXXXX"
-        placeholderTextColor={colors.muted}
         keyboardType="phone-pad"
         autoComplete="tel"
         value={phone}
+        editable={!challenge}
         onChangeText={setPhone}
       />
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Send code"
-        style={styles.button}
-        disabled={busy}
-        onPress={onSend}
-      >
-        <Text style={[styles.buttonText, webText]}>{busy && !challenge ? "Sending…" : "Send code"}</Text>
-      </Pressable>
 
       {challenge ? (
         <>
-          <TextInput
-            style={styles.input}
+          <TextField
+            label="Verification code"
             placeholder="6-digit code"
-            placeholderTextColor={colors.muted}
             keyboardType="number-pad"
             value={code}
             onChangeText={setCode}
+            autoFocus
           />
-          <Pressable
-            accessibilityRole="button"
+          <PrimaryButton
+            label={busy ? "Verifying…" : "Verify and continue"}
             accessibilityLabel="Verify and continue"
-            style={styles.button}
+            disabled={busy || !code.trim()}
+            onPress={() => {
+              void onVerify();
+            }}
+          />
+          <SecondaryButton
+            label="Resend code"
             disabled={busy}
-            onPress={onVerify}
-          >
-            <Text style={[styles.buttonText, webText]}>
-              {busy ? "Verifying…" : "Verify and continue"}
-            </Text>
-          </Pressable>
+            onPress={() => {
+              void onSend();
+            }}
+          />
+          <SecondaryButton
+            label="Wrong number?"
+            disabled={busy}
+            onPress={() => {
+              setChallenge(null);
+              setCode("");
+              setError(null);
+            }}
+          />
         </>
-      ) : null}
+      ) : (
+        <PrimaryButton
+          label={busy ? "Sending…" : "Send code"}
+          accessibilityLabel="Send code"
+          disabled={busy || !phone.trim()}
+          onPress={() => {
+            void onSend();
+          }}
+        />
+      )}
 
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-    </View>
+      <ErrorText>{error}</ErrorText>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  page: {
-    flex: 1,
-    padding: 24,
-    gap: 12,
+  content: {
+    gap: 16,
+  },
+  title: {
+    fontSize: 26,
+    fontWeight: "700",
   },
   lead: {
-    color: colors.muted,
     lineHeight: 22,
+    fontSize: 15,
   },
-  input: {
-    backgroundColor: colors.card,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 12,
-    color: colors.text,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 16,
-  },
-  button: {
-    backgroundColor: colors.accent,
-    borderRadius: 12,
-    paddingVertical: 14,
-    alignItems: "center",
-  },
-  buttonText: {
-    color: colors.accentText,
-    fontWeight: "700",
-    fontSize: 16,
-  },
-  error: {
-    color: colors.danger,
+  devNote: {
+    fontSize: 12,
+    lineHeight: 18,
   },
 });

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { colors } from "../lib/theme";
+import { useThemedStyles, type Palette } from "../lib/theme";
 import {
   ensureReady,
   getTranslateStatus,
@@ -59,6 +59,7 @@ function statusLabel(status: TranslateStatus): string {
 }
 
 export default function BenchScreen() {
+  const styles = useThemedStyles(createStyles);
   const [status, setStatus] = useState<TranslateStatus>(getTranslateStatus);
   const [log, setLog] = useState<string[]>([]);
   const [rows, setRows] = useState<RunRow[]>([]);
@@ -174,7 +175,8 @@ export default function BenchScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
   scroll: {
     flex: 1,
     backgroundColor: colors.bg,

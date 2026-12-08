@@ -1,18 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  FlatList,
-  Modal,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
-import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { blockUser, getChats, unfriend } from "../lib/api";
 import { AuthLoading, useRequireAuth } from "../lib/useRequireAuth";
 import { connectChat, type IncomingChatMessage, type SocketStatus } from "../lib/socket";
-import { colors, webText } from "../lib/theme";
+import { chatKey, recordMessage, setActiveConversation } from "../lib/chatStore";
+import { useTheme, webText } from "../lib/theme";
 import {
   getTranslateStatus,
   subscribeTranslateStatus,
@@ -21,6 +14,8 @@ import {
 } from "../lib/translate/engine";
 import { getPreferredLang } from "../lib/translate/prefs";
 import { useKeyboardInset } from "../lib/useKeyboardInset";
+import { Bubble, ChatHeaderTitle, Composer } from "../components/chat/ChatParts";
+import { ConfirmDialog, OverflowMenu } from "../components/ui/Dialogs";
 
 type ChatLine = {
   id: string;
@@ -59,6 +54,7 @@ function modelBannerText(current: TranslateStatus): string | null {
 
 export default function ChatScreen() {
   const router = useRouter();
+  const colors = useTheme();
   const params = useLocalSearchParams<{ to?: string | string[]; name?: string | string[] }>();
   const peerId = firstParam(params.to).trim();
   const peerName = firstParam(params.name).trim();
@@ -80,8 +76,10 @@ export default function ChatScreen() {
   const myLangRef = useRef(myLang);
   const bottomInset = useKeyboardInset();
 
-  peerIdRef.current = peerId;
-  myLangRef.current = myLang;
+  useEffect(() => {
+    peerIdRef.current = peerId;
+    myLangRef.current = myLang;
+  }, [peerId, myLang]);
 
   useFocusEffect(
     useCallback(() => {
@@ -89,6 +87,8 @@ export default function ChatScreen() {
       if (!peerId) {
         return;
       }
+      // Messages arriving while this chat is open are not counted as unread.
+      setActiveConversation(chatKey.peer(peerId));
       void getChats()
         .then((data) => {
           const item = data.chats.find((chat) => chat.peerId === peerId);
@@ -101,6 +101,9 @@ export default function ChatScreen() {
         .catch(() => {
           /* Keep the open chat if the list refresh fails. */
         });
+      return () => {
+        setActiveConversation(null);
+      };
     }, [peerId, router])
   );
 
@@ -186,17 +189,19 @@ export default function ChatScreen() {
       setError("Not connected. Both accounts need to be online.");
       return;
     }
+    const ts = Date.now();
     const line: ChatLine = {
-      id: `${Date.now()}-mine-${Math.random()}`,
+      id: `${ts}-mine-${Math.random()}`,
       from: me?.internalId ?? "me",
       text,
       displayText: text,
-      ts: Date.now(),
+      ts,
       mine: true,
       lang: myLang,
       status: "ready",
     };
     setMessages((prev) => [...prev, line]);
+    void recordMessage(chatKey.peer(peerId), { text, ts, mine: true });
     setDraft("");
     setError(null);
   }
@@ -259,34 +264,27 @@ export default function ChatScreen() {
   const modelBanner = modelBannerText(modelStatus);
 
   return (
-    <View style={[styles.page, { paddingBottom: bottomInset }]}>
-      <View style={styles.header}>
-        <View style={styles.headerRow}>
-          <Text style={styles.title}>{title}</Text>
-          <View style={styles.headerActions}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`Block ${title}`}
-              style={styles.blockButton}
-              onPress={() => setConfirmingBlock(true)}
-            >
-              <Text style={styles.blockText}>Block</Text>
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`Cancel friendship with ${title}`}
-              style={styles.blockButton}
-              onPress={() => setConfirmingUnfriend(true)}
-            >
-              <Text style={styles.blockText}>Cancel friendship</Text>
-            </Pressable>
-          </View>
-        </View>
-        <Text style={styles.status}>
-          {statusLabel} · you are {me.username ? `@${me.username}` : me.internalId}
+    <View style={[styles.page, { backgroundColor: colors.wallpaper }]}>
+      <Stack.Screen
+        options={{
+          headerTitle: () => (
+            <ChatHeaderTitle title={title} subtitle={statusLabel} avatarName={peerName || peerId} />
+          ),
+          headerRight: () => (
+            <OverflowMenu
+              items={[
+                { label: `Block ${title}`, onPress: () => setConfirmingBlock(true), danger: true },
+                { label: "Cancel friendship", onPress: () => setConfirmingUnfriend(true), danger: true },
+              ]}
+            />
+          ),
+        }}
+      />
+      {modelBanner ? (
+        <Text style={[styles.banner, { backgroundColor: colors.card, color: colors.muted }]}>
+          {modelBanner}
         </Text>
-        {modelBanner ? <Text style={styles.status}>{modelBanner}</Text> : null}
-      </View>
+      ) : null}
 
       <FlatList
         ref={listRef}
@@ -296,155 +294,62 @@ export default function ChatScreen() {
         keyExtractor={(item) => item.id}
         onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
         ListEmptyComponent={
-          <Text style={[styles.empty, webText]}>
+          <Text style={[styles.empty, { color: colors.muted, backgroundColor: colors.card }, webText]}>
             Messages stay in this session only. Both people must be online.
           </Text>
         }
         renderItem={({ item }) => (
-          <View style={[styles.bubble, item.mine ? styles.mine : styles.theirs]}>
-            <Text style={[styles.bubbleText, webText]}>
-              {item.status === "translating" ? "Translating…" : item.displayText}
-            </Text>
-            {item.status === "failed" ? (
-              <Text style={styles.note}>Could not translate. Showing original.</Text>
-            ) : null}
-          </View>
+          <Bubble
+            text={item.status === "translating" ? "Translating…" : item.displayText}
+            ts={item.ts}
+            mine={item.mine}
+            note={item.status === "failed" ? "Could not translate. Showing original." : null}
+          />
         )}
       />
 
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
       {blocked ? (
-        <Text style={styles.error}>
+        <Text style={[styles.error, { color: colors.danger }]}>
           {`You can't message ${title} right now.`}
         </Text>
       ) : null}
 
-      <View style={styles.composer}>
-        <TextInput
-          style={[styles.input, styles.composerInput]}
-          placeholder="Message"
-          placeholderTextColor={colors.muted}
-          value={draft}
-          onChangeText={setDraft}
-          onSubmitEditing={onSend}
-          returnKeyType="send"
-          editable={!blocked}
-        />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Send message"
-          style={[
-            styles.send,
-            (!draft.trim() || status !== "open" || blocked) && styles.sendDisabled,
-          ]}
-          disabled={!draft.trim() || status !== "open" || blocked}
-          onPress={onSend}
-        >
-          <Text style={styles.sendText}>Send</Text>
-        </Pressable>
-      </View>
+      <Composer
+        value={draft}
+        onChangeText={setDraft}
+        onSend={onSend}
+        disabled={!draft.trim() || status !== "open" || blocked}
+        inputDisabled={blocked}
+        bottomInset={bottomInset}
+      />
 
-      <Modal
+      <ConfirmDialog
         visible={confirmingBlock}
-        transparent
-        animationType="fade"
-        onRequestClose={() => {
-          if (!blocking) {
-            setConfirmingBlock(false);
-          }
+        title={`Block ${title}?`}
+        body={`Are you sure you want to block ${title}? They will not be able to send you requests or messages until you unblock them.`}
+        confirmLabel="Block"
+        busyLabel="Blocking…"
+        busy={blocking}
+        danger
+        onCancel={() => setConfirmingBlock(false)}
+        onConfirm={() => {
+          void onConfirmBlock();
         }}
-      >
-        <View style={styles.backdrop}>
-          <Pressable
-            style={StyleSheet.absoluteFill}
-            onPress={() => {
-              if (!blocking) {
-                setConfirmingBlock(false);
-              }
-            }}
-          />
-          <View accessibilityViewIsModal style={styles.dialog}>
-            <Text style={[styles.dialogTitle, webText]}>Block {title}?</Text>
-            <Text style={[styles.dialogBody, webText]}>
-              Are you sure you want to block {title}? They will not be able to send you requests
-              or messages until you unblock them.
-            </Text>
-            <View style={styles.dialogRow}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Cancel block"
-                style={[styles.dialogButton, styles.dialogRowButton]}
-                disabled={blocking}
-                onPress={() => setConfirmingBlock(false)}
-              >
-                <Text style={styles.dialogCancelText}>Cancel</Text>
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={`Confirm block ${title}`}
-                style={[styles.dialogButton, styles.dialogRowButton, styles.dangerButton]}
-                disabled={blocking}
-                onPress={() => {
-                  void onConfirmBlock();
-                }}
-              >
-                <Text style={styles.dangerText}>{blocking ? "Blocking…" : "Block"}</Text>
-              </Pressable>
-            </View>
-          </View>
-        </View>
-      </Modal>
-
-      <Modal
+      />
+      <ConfirmDialog
         visible={confirmingUnfriend}
-        transparent
-        animationType="fade"
-        onRequestClose={() => {
-          if (!unfriending) {
-            setConfirmingUnfriend(false);
-          }
+        title={`Cancel friendship with ${title}?`}
+        body={`Are you sure you want to cancel friendship with ${title}? This chat will be removed. You can send a request again later.`}
+        confirmLabel="Remove"
+        busyLabel="Removing…"
+        busy={unfriending}
+        danger
+        onCancel={() => setConfirmingUnfriend(false)}
+        onConfirm={() => {
+          void onConfirmUnfriend();
         }}
-      >
-        <View style={styles.backdrop}>
-          <Pressable
-            style={StyleSheet.absoluteFill}
-            onPress={() => {
-              if (!unfriending) {
-                setConfirmingUnfriend(false);
-              }
-            }}
-          />
-          <View accessibilityViewIsModal style={styles.dialog}>
-            <Text style={[styles.dialogTitle, webText]}>Cancel friendship with {title}?</Text>
-            <Text style={[styles.dialogBody, webText]}>
-              Are you sure you want to cancel friendship with {title}? This chat will be removed. You
-              can send a request again later.
-            </Text>
-            <View style={styles.dialogRow}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Keep friendship"
-                style={[styles.dialogButton, styles.dialogRowButton]}
-                disabled={unfriending}
-                onPress={() => setConfirmingUnfriend(false)}
-              >
-                <Text style={styles.dialogCancelText}>Cancel</Text>
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={`Confirm cancel friendship with ${title}`}
-                style={[styles.dialogButton, styles.dialogRowButton, styles.dangerButton]}
-                disabled={unfriending}
-                onPress={() => {
-                  void onConfirmUnfriend();
-                }}
-              >
-                <Text style={styles.dangerText}>{unfriending ? "Removing…" : "Remove"}</Text>
-              </Pressable>
-            </View>
-          </View>
-        </View>
-      </Modal>
+      />
     </View>
   );
 }
@@ -452,182 +357,34 @@ export default function ChatScreen() {
 const styles = StyleSheet.create({
   page: {
     flex: 1,
-    backgroundColor: colors.bg,
   },
-  header: {
+  banner: {
     paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 8,
-    gap: 4,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-  },
-  headerRow: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    justifyContent: "space-between",
-    gap: 12,
-  },
-  headerActions: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "flex-end",
-    gap: 8,
-  },
-  title: {
-    color: colors.text,
-    fontSize: 20,
-    fontWeight: "700",
-    flexShrink: 1,
-  },
-  blockButton: {
-    borderColor: colors.danger,
-    borderWidth: 1,
-    borderRadius: 10,
     paddingVertical: 6,
-    paddingHorizontal: 12,
-  },
-  blockText: {
-    color: colors.danger,
-    fontWeight: "700",
-  },
-  input: {
-    backgroundColor: colors.card,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 12,
-    color: colors.text,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 16,
-  },
-  status: {
-    color: colors.muted,
-    fontSize: 13,
+    fontSize: 12,
+    textAlign: "center",
   },
   list: {
     flex: 1,
   },
   listContent: {
-    padding: 16,
-    gap: 8,
+    padding: 12,
+    gap: 6,
     flexGrow: 1,
     justifyContent: "flex-end",
   },
   empty: {
-    color: colors.muted,
-    lineHeight: 22,
-  },
-  bubble: {
-    maxWidth: "80%",
-    borderRadius: 14,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-  },
-  mine: {
-    alignSelf: "flex-end",
-    backgroundColor: colors.accent,
-  },
-  theirs: {
-    alignSelf: "flex-start",
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  bubbleText: {
-    color: colors.text,
-    fontSize: 16,
-    lineHeight: 22,
-  },
-  note: {
-    color: colors.muted,
-    fontSize: 12,
-    marginTop: 6,
+    alignSelf: "center",
+    textAlign: "center",
+    lineHeight: 20,
+    fontSize: 13,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 10,
+    overflow: "hidden",
   },
   error: {
-    color: colors.danger,
     paddingHorizontal: 16,
-    paddingBottom: 8,
-  },
-  composer: {
-    flexDirection: "row",
-    gap: 10,
-    padding: 16,
-    alignItems: "center",
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
-  composerInput: {
-    flex: 1,
-  },
-  send: {
-    backgroundColor: colors.accent,
-    borderRadius: 12,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-  },
-  sendDisabled: {
-    opacity: 0.45,
-  },
-  sendText: {
-    color: colors.accentText,
-    fontWeight: "700",
-  },
-  backdrop: {
-    flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.6)",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 24,
-  },
-  dialog: {
-    width: "100%",
-    maxWidth: 400,
-    backgroundColor: colors.card,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 16,
-    padding: 20,
-    gap: 12,
-    zIndex: 1,
-  },
-  dialogTitle: {
-    color: colors.text,
-    fontSize: 20,
-    fontWeight: "700",
-  },
-  dialogBody: {
-    color: colors.muted,
-    lineHeight: 22,
-  },
-  dialogRow: {
-    flexDirection: "row",
-    gap: 10,
-    marginTop: 8,
-  },
-  dialogRowButton: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 0,
-  },
-  dialogButton: {
-    backgroundColor: colors.bg,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingVertical: 14,
-    alignItems: "center",
-  },
-  dialogCancelText: {
-    color: colors.text,
-    fontWeight: "700",
-  },
-  dangerButton: {
-    backgroundColor: colors.danger,
-    borderColor: colors.danger,
-  },
-  dangerText: {
-    color: colors.accentText,
-    fontWeight: "700",
+    paddingBottom: 6,
   },
 });

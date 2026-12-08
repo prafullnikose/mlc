@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { linkPhoneCode, sendPhoneCode, toE164 } from "../lib/auth/phone";
-import { colors, webText } from "../lib/theme";
+import { PrimaryButton } from "./ui/Buttons";
+import { ErrorText, TextField } from "./ui/TextField";
 
 export function PhoneLinkForm({ onLinked }: { onLinked: () => void }) {
   const [phone, setPhone] = useState("");
@@ -48,46 +49,40 @@ export function PhoneLinkForm({ onLinked }: { onLinked: () => void }) {
 
   return (
     <View style={styles.block}>
-      <TextInput
-        style={styles.input}
+      <TextField
         placeholder="+91 98XXXXXXXX"
-        placeholderTextColor={colors.muted}
         keyboardType="phone-pad"
         autoComplete="tel"
         value={phone}
         onChangeText={setPhone}
       />
-      <Pressable
-        accessibilityRole="button"
+      <PrimaryButton
+        label={busy && !challenge ? "Sending…" : challenge ? "Resend code" : "Send code"}
         accessibilityLabel="Send code"
-        style={styles.button}
         disabled={busy}
-        onPress={onSend}
-      >
-        <Text style={[styles.buttonText, webText]}>{busy && !challenge ? "Sending…" : "Send code"}</Text>
-      </Pressable>
+        onPress={() => {
+          void onSend();
+        }}
+      />
       {challenge ? (
         <>
-          <TextInput
-            style={styles.input}
+          <TextField
             placeholder="6-digit code"
-            placeholderTextColor={colors.muted}
             keyboardType="number-pad"
             value={code}
             onChangeText={setCode}
           />
-          <Pressable
-            accessibilityRole="button"
+          <PrimaryButton
+            label={busy ? "Verifying…" : "Verify phone"}
             accessibilityLabel="Verify phone"
-            style={styles.button}
             disabled={busy}
-            onPress={onVerify}
-          >
-            <Text style={[styles.buttonText, webText]}>{busy ? "Verifying…" : "Verify phone"}</Text>
-          </Pressable>
+            onPress={() => {
+              void onVerify();
+            }}
+          />
         </>
       ) : null}
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      <ErrorText>{error}</ErrorText>
     </View>
   );
 }
@@ -95,29 +90,5 @@ export function PhoneLinkForm({ onLinked }: { onLinked: () => void }) {
 const styles = StyleSheet.create({
   block: {
     gap: 12,
-  },
-  input: {
-    backgroundColor: colors.card,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 12,
-    color: colors.text,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 16,
-  },
-  button: {
-    backgroundColor: colors.accent,
-    borderRadius: 12,
-    paddingVertical: 14,
-    alignItems: "center",
-  },
-  buttonText: {
-    color: colors.accentText,
-    fontWeight: "700",
-    fontSize: 16,
-  },
-  error: {
-    color: colors.danger,
   },
 });

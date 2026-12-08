@@ -1,13 +1,18 @@
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
+import { PrimaryButton, SecondaryButton } from "../components/ui/Buttons";
+import { Logo } from "../components/ui/Logo";
+import { Screen } from "../components/ui/Screen";
+import { ErrorText } from "../components/ui/TextField";
 import { startAppleSignIn } from "../lib/auth/apple";
 import { startGoogleSignIn } from "../lib/auth/google";
 import { APPLE_CONFIGURED, GOOGLE_CONFIGURED } from "../lib/config";
-import { colors, webText } from "../lib/theme";
+import { useTheme, webText } from "../lib/theme";
 
 export default function SignInScreen() {
   const router = useRouter();
+  const colors = useTheme();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<"google" | "apple" | null>(null);
 
@@ -42,101 +47,68 @@ export default function SignInScreen() {
   }
 
   return (
-    <View style={styles.page}>
-      <Text style={[styles.title, webText]}>Multilingual Chat</Text>
-      <Text style={[styles.subtitle, webText]}>Sign in to choose a username. Chat comes later.</Text>
-
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Continue with Google"
-        style={[styles.button, !GOOGLE_CONFIGURED && styles.buttonDisabled]}
-        disabled={!GOOGLE_CONFIGURED || busy !== null}
-        onPress={onGoogle}
-      >
-        <Text style={[styles.buttonText, webText]}>
-          {busy === "google" ? "Opening Google…" : "Continue with Google"}
+    <Screen scroll contentStyle={styles.content}>
+      <View style={styles.hero}>
+        <Logo size={120} />
+        <Text style={[styles.title, { color: colors.text }, webText]}>Welcome to Multilingual Chat</Text>
+        <Text style={[styles.subtitle, { color: colors.muted }, webText]}>
+          Chat with anyone in your own language. Messages are translated on your phone.
         </Text>
-      </Pressable>
+      </View>
 
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Continue with Apple"
-        style={[styles.button, styles.secondary, !APPLE_CONFIGURED && styles.buttonDisabled]}
-        disabled={!APPLE_CONFIGURED || busy !== null}
-        onPress={onApple}
-      >
-        <Text style={[styles.buttonText, styles.secondaryText, webText]}>
-          {APPLE_CONFIGURED ? "Continue with Apple" : "Continue with Apple (not configured)"}
-        </Text>
-      </Pressable>
-
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Continue with phone"
-        style={[styles.button, styles.ghost]}
-        disabled={busy !== null}
-        onPress={() => router.push("/phone")}
-      >
-        <Text style={[styles.buttonText, styles.ghostText, webText]}>
-          Continue with phone (optional)
-        </Text>
-      </Pressable>
-
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-    </View>
+      <View style={styles.actions}>
+        <PrimaryButton
+          label={busy === "google" ? "Opening Google…" : "Continue with Google"}
+          accessibilityLabel="Continue with Google"
+          disabled={!GOOGLE_CONFIGURED || busy !== null}
+          onPress={() => {
+            void onGoogle();
+          }}
+        />
+        <SecondaryButton
+          label={APPLE_CONFIGURED ? "Continue with Apple" : "Continue with Apple (not configured)"}
+          accessibilityLabel="Continue with Apple"
+          disabled={!APPLE_CONFIGURED || busy !== null}
+          onPress={() => {
+            void onApple();
+          }}
+        />
+        <SecondaryButton
+          label="Continue with phone"
+          accessibilityLabel="Continue with phone"
+          disabled={busy !== null}
+          onPress={() => router.push("/phone")}
+        />
+        <ErrorText>{error}</ErrorText>
+      </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  page: {
+  content: {
+    flexGrow: 1,
+    justifyContent: "space-between",
+    paddingVertical: 48,
+    gap: 32,
+  },
+  hero: {
     flex: 1,
-    padding: 24,
-    gap: 12,
+    alignItems: "center",
     justifyContent: "center",
+    gap: 16,
   },
   title: {
-    color: colors.text,
-    fontSize: 32,
+    fontSize: 28,
     fontWeight: "700",
+    textAlign: "center",
   },
   subtitle: {
-    color: colors.muted,
-    marginBottom: 16,
     fontSize: 16,
     lineHeight: 22,
+    textAlign: "center",
   },
-  button: {
-    backgroundColor: colors.accent,
-    borderRadius: 12,
-    paddingVertical: 14,
-    alignItems: "center",
-  },
-  buttonDisabled: {
-    opacity: 0.45,
-  },
-  buttonText: {
-    color: colors.accentText,
-    fontWeight: "700",
-    fontSize: 16,
-  },
-  secondary: {
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  secondaryText: {
-    color: colors.text,
-  },
-  ghost: {
-    backgroundColor: "transparent",
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  ghostText: {
-    color: colors.text,
-  },
-  error: {
-    color: colors.danger,
-    marginTop: 8,
+  actions: {
+    gap: 12,
   },
 });

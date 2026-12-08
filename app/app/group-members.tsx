@@ -12,7 +12,7 @@ import {
 import type { GroupDetail, GroupMember } from "../lib/types";
 import { AuthLoading, useRequireAuth } from "../lib/useRequireAuth";
 import { connectChat } from "../lib/socket";
-import { colors, webText } from "../lib/theme";
+import { useTheme, useThemedStyles, webText, type Palette } from "../lib/theme";
 
 function firstParam(value: string | string[] | undefined): string {
   if (Array.isArray(value)) {
@@ -23,6 +23,8 @@ function firstParam(value: string | string[] | undefined): string {
 
 export default function GroupMembersScreen() {
   const router = useRouter();
+  const colors = useTheme();
+  const styles = useThemedStyles(createStyles);
   const navigation = useNavigation();
   const params = useLocalSearchParams<{ id?: string | string[]; name?: string | string[] }>();
   const groupId = firstParam(params.id).trim();
@@ -417,7 +419,8 @@ export default function GroupMembersScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
   scroll: {
     flex: 1,
     backgroundColor: colors.bg,
@@ -530,7 +533,7 @@ const styles = StyleSheet.create({
   },
   backdrop: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.6)",
+    backgroundColor: colors.overlay,
     justifyContent: "center",
     alignItems: "center",
     padding: 24,
