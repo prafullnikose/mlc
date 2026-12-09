@@ -20,6 +20,7 @@ export type SearchResult = {
   username: string;
   relation: ContactRelation;
   peerId?: string;
+  chatId?: string;
 };
 
 export type IncomingContactRequest = {

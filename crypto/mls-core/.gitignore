@@ -1,0 +1,3 @@
+target/
+# Local Windows build helpers (llvm-dlltool copy + ktmw32 import lib), not source
+.cargo/shim/

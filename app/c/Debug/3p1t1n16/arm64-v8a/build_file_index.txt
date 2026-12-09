@@ -1,0 +1,10 @@
+D:\ba1-lite-cml\app\node_modules\@react-native-async-storage\async-storage\android\build\generated\source\codegen\jni\CMakeLists.txt
+D:\ba1-lite-cml\app\node_modules\@react-native-google-signin\google-signin\android\build\generated\source\codegen\jni\CMakeLists.txt
+D:\ba1-lite-cml\app\node_modules\llama.rn\android\build\generated\source\codegen\jni\CMakeLists.txt
+D:\ba1-lite-cml\app\node_modules\react-native-gesture-handler\android\CMakeLists.txt
+D:\ba1-lite-cml\app\node_modules\react-native-reanimated\Common\NativeView\CMakeLists.txt
+D:\ba1-lite-cml\app\node_modules\react-native-safe-area-context\android\src\main\jni\CMakeLists.txt
+D:\ba1-lite-cml\app\node_modules\react-native-screens\android\src\main\jni\CMakeLists.txt
+D:\ba1-lite-cml\app\node_modules\react-native-worklets\android\build\generated\source\codegen\jni\CMakeLists.txt
+D:\ba1-lite-cml\app\node_modules\react-native\ReactAndroid\cmake-utils\default-app-setup\CMakeLists.txt
+D:\ba1-lite-cml\crypto\mls-rn\android\build\generated\source\codegen\jni\CMakeLists.txt

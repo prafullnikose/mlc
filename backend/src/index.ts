@@ -5,6 +5,7 @@ import { initSchema } from "./db";
 import { attachRealtime } from "./realtime";
 import { authRouter } from "./routes/auth";
 import { contactsRouter } from "./routes/contacts";
+import { devicesRouter } from "./routes/devices";
 import { groupsRouter } from "./routes/groups";
 import { meRouter } from "./routes/me";
 import { usernamesRouter } from "./routes/usernames";
@@ -46,13 +47,14 @@ app.use(meRouter);
 app.use(usernamesRouter);
 app.use(contactsRouter);
 app.use(groupsRouter);
+app.use(devicesRouter);
 
 function main() {
   initSchema();
   const server = app.listen(config.port, "0.0.0.0", () => {
     console.log(`Multilingual Chat API listening on ${config.apiDomain}`);
     console.log(`WebSocket: ${config.apiDomain.replace(/^http/, "ws")}/ws`);
-    console.log("Chat frames are not stored.");
+    console.log("Chat frames are end-to-end encrypted (MLS) and never stored; the server only relays ciphertext.");
     console.log(`SQLite: ${config.sqlitePath}`);
     console.log(`SMS provider: ${config.smsProvider}`);
   });

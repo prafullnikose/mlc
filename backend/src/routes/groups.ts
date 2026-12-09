@@ -32,13 +32,17 @@ const leaveBody = z.object({
   newOwnerUsername: z.string().min(1).optional(),
 });
 
-function notifyGroupUpdate(groupId: string, extraUserIds: string[] = []): void {
+function notifyGroupUpdate(
+  groupId: string,
+  extraUserIds: string[] = [],
+  extra: { joinedUserId?: string; inviterId?: string } = {}
+): void {
   const ids = new Set(getMemberIds(groupId));
-  for (const extra of extraUserIds) {
-    ids.add(extra);
+  for (const extraId of extraUserIds) {
+    ids.add(extraId);
   }
   for (const userId of ids) {
-    notifyUser(userId, { type: "group_update", groupId });
+    notifyUser(userId, { type: "group_update", groupId, ...extra });
   }
 }
 
@@ -92,7 +96,7 @@ groupsRouter.post("/groups/invites/:inviteId/accept", requireAuth, (req, res) =>
     return;
   }
 
-  notifyGroupUpdate(result.groupId);
+  notifyGroupUpdate(result.groupId, [], { joinedUserId: userId, inviterId: result.inviterId });
   res.json(result);
 });
 

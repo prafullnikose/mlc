@@ -6,6 +6,8 @@ import { PrimaryButton } from "../components/ui/Buttons";
 import { Screen } from "../components/ui/Screen";
 import { ErrorText, TextField } from "../components/ui/TextField";
 import { searchUser, sendRequest } from "../lib/api";
+import { dmConversationId } from "../lib/mls";
+import { requestSession } from "../lib/socket";
 import type { SearchResult } from "../lib/types";
 import { AuthLoading, useRequireAuth } from "../lib/useRequireAuth";
 import { useTheme, webText } from "../lib/theme";
@@ -44,7 +46,13 @@ export default function FindScreen() {
     setError(null);
     setBusy(true);
     try {
-      setFound(await sendRequest(found.username));
+      const result = await sendRequest(found.username);
+      setFound(result);
+      if (result.relation === "connected" && result.peerId && result.chatId) {
+        // Their request was waiting, so sending ours opened the chat: start the 1-to-1
+        // MLS handshake with them right away.
+        void requestSession(dmConversationId(result.chatId), result.peerId);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not send that request.");
     } finally {
@@ -59,7 +67,7 @@ export default function FindScreen() {
     }
     router.push({
       pathname: "/chat",
-      params: { to: found.peerId, name: found.username },
+      params: { to: found.peerId, name: found.username, chatId: found.chatId ?? "" },
     });
   }
 

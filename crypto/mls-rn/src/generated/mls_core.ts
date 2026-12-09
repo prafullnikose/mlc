@@ -6,7 +6,7 @@
 import nativeModule from "./mls_core-ffi";
 import { type UniffiRustFutureContinuationCallback, type UniffiForeignFutureDroppedCallback, type UniffiForeignFutureDroppedCallbackStruct,
 } from "./mls_core-ffi";
-import { type Cursor as UniffiCursor, type FfiConverter, type UniffiByteArray, type UniffiGcObject, type UniffiHandle, type UniffiObjectFactory, AbstractFfiConverterByteArray, FfiConverterBool, FfiConverterObject, FfiConverterUInt8, RustBuffer, UniffiAbstractObject, UniffiError, UniffiInternalError, UniffiRustCaller, destructorGuardSymbol, pointerLiteralSymbol, uniffiCreateFfiConverterString, uniffiCreateRecord, uniffiTypeNameSymbol, variantOrdinalSymbol,
+import { type Cursor as UniffiCursor, type UniffiByteArray, AbstractFfiConverterByteArray, FfiConverterArray, FfiConverterBool, FfiConverterOptional, FfiConverterUInt8, RustBuffer, UniffiError, UniffiInternalError, UniffiRustCaller, uniffiCreateFfiConverterString, uniffiCreateRecord, uniffiTypeNameSymbol, variantOrdinalSymbol,
 } from "@ubjs/core";
 const uniffiCaller = new UniffiRustCaller(() => ({ code: 0 }));
 
@@ -18,6 +18,181 @@ const uniffiIsDebug =
   false;
 
 // Public interface members begin here.
+
+export function mlsAddMember(conversationId: string, keyPackageHex: string, expectedPublicKeyHex: string): AddMemberResult /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_mls_core_fn_func_mls_add_member(
+        FfiConverterString.lower(conversationId, nativeModule().rustbuffer_alloc),
+        FfiConverterString.lower(keyPackageHex, nativeModule().rustbuffer_alloc),
+        FfiConverterString.lower(expectedPublicKeyHex, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterTypeAddMemberResult.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
+
+export function mlsCreateGroup(conversationId: string): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_mls_core_fn_func_mls_create_group(
+        FfiConverterString.lower(conversationId, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+
+export function mlsCreateKeyPackage(): string /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_mls_core_fn_func_mls_create_key_package(
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterString.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
+
+export function mlsDeleteGroup(conversationId: string): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_mls_core_fn_func_mls_delete_group(
+        FfiConverterString.lower(conversationId, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+
+/**
+ * Encrypt a UTF-8 payload; returns the MLS ciphertext (hex). This is all the server sees.
+ */
+export function mlsEncrypt(conversationId: string, plaintext: string): string /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_mls_core_fn_func_mls_encrypt(
+        FfiConverterString.lower(conversationId, nativeModule().rustbuffer_alloc),
+        FfiConverterString.lower(plaintext, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterString.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
+
+export function mlsExportState(): string /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_mls_core_fn_func_mls_export_state(
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterString.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
+
+export function mlsHasGroup(conversationId: string): boolean {
+    return FfiConverterBool.lift(uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_mls_core_fn_func_mls_has_group(
+        FfiConverterString.lower(conversationId, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+
+/**
+ * Initialise this device. First launch: pass no keys and a fresh key pair is generated.
+ * Later launches: pass the stored keys (and the last exported state) to restore.
+ */
+export function mlsInit(deviceId: string, keyPairHex: string | undefined, stateHex: string | undefined): IdentityKeys /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_mls_core_fn_func_mls_init(
+        FfiConverterString.lower(deviceId, nativeModule().rustbuffer_alloc),
+        FfiConverterOptionalString.lower(keyPairHex, nativeModule().rustbuffer_alloc),
+        FfiConverterOptionalString.lower(stateHex, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterTypeIdentityKeys.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
+
+export function mlsJoinFromWelcome(conversationId: string, welcomeHex: string): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_mls_core_fn_func_mls_join_from_welcome(
+        FfiConverterString.lower(conversationId, nativeModule().rustbuffer_alloc),
+        FfiConverterString.lower(welcomeHex, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+
+export function mlsProcessIncoming(conversationId: string, messageHex: string): ProcessedResult /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_mls_core_fn_func_mls_process_incoming(
+        FfiConverterString.lower(conversationId, nativeModule().rustbuffer_alloc),
+        FfiConverterString.lower(messageHex, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterTypeProcessedResult.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
+
+/**
+ * Alice creates a group, adds Bob, encrypts a message; Bob decrypts it.
+ * Same flow as the Stage 1 test, exposed to the app through UniFFI.
+ */
+export function runAliceBobDemo(): DemoResult /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_mls_core_fn_func_run_alice_bob_demo(
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterTypeDemoResult.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
 
 // Hermes (React Native ≥ 0.74) ships TextEncoder and encodeInto, but not
 // TextDecoder. For single-string decode (bytesToString), we polyfill via the
@@ -71,43 +246,194 @@ const stringConverter = (() => {
 })();
 const FfiConverterString = uniffiCreateFfiConverterString(stringConverter);
 
-export type DeviceIdentity = {
-    deviceId: string,
-    keyPackage: string
+export type AddMemberResult = {
+    /**
+     * Commits, in order, for every existing member to process.
+     */
+    commitsHex: Array<string>,
+    /**
+     * Welcome for the new member.
+     */
+    welcomeHex: string
 }
 
 /**
- * Generated factory for {@link DeviceIdentity} record objects.
+ * Generated factory for {@link AddMemberResult} record objects.
  */
-export const DeviceIdentity = (() => {
+export const AddMemberResult = (() => {
     const defaults = () => ({
     });
     const create = (() => {
-        return uniffiCreateRecord<DeviceIdentity, ReturnType<typeof defaults>>(defaults);
+        return uniffiCreateRecord<AddMemberResult, ReturnType<typeof defaults>>(defaults);
     })();
     return Object.freeze({
         create,
         new: create,
-        defaults: () => Object.freeze(defaults()) as Partial<DeviceIdentity>,
+        defaults: () => Object.freeze(defaults()) as Partial<AddMemberResult>,
     });
 })();
 
-const FfiConverterTypeDeviceIdentity = (() => {
-    type TypeName = DeviceIdentity;
+const FfiConverterTypeAddMemberResult = (() => {
+    type TypeName = AddMemberResult;
     class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
         readFromCursor(c: UniffiCursor): TypeName {
             return {
-                deviceId: FfiConverterString.readFromCursor(c), 
-                keyPackage: FfiConverterString.readFromCursor(c)
+                commitsHex: FfiConverterSequenceString.readFromCursor(c), 
+                welcomeHex: FfiConverterString.readFromCursor(c)
             };
         }
         writeIntoCursor(value: TypeName, c: UniffiCursor): void {
-            FfiConverterString.writeIntoCursor(value.deviceId, c);
-            FfiConverterString.writeIntoCursor(value.keyPackage, c);
+            FfiConverterSequenceString.writeIntoCursor(value.commitsHex, c);
+            FfiConverterString.writeIntoCursor(value.welcomeHex, c);
         }
         allocationSize(value: TypeName): number {
-            return FfiConverterString.allocationSize(value.deviceId) +
-             FfiConverterString.allocationSize(value.keyPackage);
+            return FfiConverterSequenceString.allocationSize(value.commitsHex) +
+             FfiConverterString.allocationSize(value.welcomeHex);
+            
+        }
+    };
+    return new FFIConverter();
+})();
+
+/**
+ * Result of the Alice/Bob round trip, returned to JavaScript.
+ */
+export type DemoResult = {
+    plaintext: string,
+    /**
+     * Serialized MLS ciphertext (wire format), hex encoded.
+     */
+    ciphertextHex: string,
+    decrypted: string
+}
+
+/**
+ * Generated factory for {@link DemoResult} record objects.
+ */
+export const DemoResult = (() => {
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<DemoResult, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<DemoResult>,
+    });
+})();
+
+const FfiConverterTypeDemoResult = (() => {
+    type TypeName = DemoResult;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: UniffiCursor): TypeName {
+            return {
+                plaintext: FfiConverterString.readFromCursor(c), 
+                ciphertextHex: FfiConverterString.readFromCursor(c), 
+                decrypted: FfiConverterString.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: UniffiCursor): void {
+            FfiConverterString.writeIntoCursor(value.plaintext, c);
+            FfiConverterString.writeIntoCursor(value.ciphertextHex, c);
+            FfiConverterString.writeIntoCursor(value.decrypted, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterString.allocationSize(value.plaintext) +
+             FfiConverterString.allocationSize(value.ciphertextHex) +
+             FfiConverterString.allocationSize(value.decrypted);
+            
+        }
+    };
+    return new FFIConverter();
+})();
+
+export type IdentityKeys = {
+    publicKeyHex: string,
+    /**
+     * Serialized key pair including the private key. Must never leave the device.
+     */
+    keyPairHex: string
+}
+
+/**
+ * Generated factory for {@link IdentityKeys} record objects.
+ */
+export const IdentityKeys = (() => {
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<IdentityKeys, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<IdentityKeys>,
+    });
+})();
+
+const FfiConverterTypeIdentityKeys = (() => {
+    type TypeName = IdentityKeys;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: UniffiCursor): TypeName {
+            return {
+                publicKeyHex: FfiConverterString.readFromCursor(c), 
+                keyPairHex: FfiConverterString.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: UniffiCursor): void {
+            FfiConverterString.writeIntoCursor(value.publicKeyHex, c);
+            FfiConverterString.writeIntoCursor(value.keyPairHex, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterString.allocationSize(value.publicKeyHex) +
+             FfiConverterString.allocationSize(value.keyPairHex);
+            
+        }
+    };
+    return new FFIConverter();
+})();
+
+export type ProcessedResult = {
+    /**
+     * "application", "commit", "own" or "ignored".
+     */
+    kind: string,
+    plaintext: string
+}
+
+/**
+ * Generated factory for {@link ProcessedResult} record objects.
+ */
+export const ProcessedResult = (() => {
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<ProcessedResult, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<ProcessedResult>,
+    });
+})();
+
+const FfiConverterTypeProcessedResult = (() => {
+    type TypeName = ProcessedResult;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: UniffiCursor): TypeName {
+            return {
+                kind: FfiConverterString.readFromCursor(c), 
+                plaintext: FfiConverterString.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: UniffiCursor): void {
+            FfiConverterString.writeIntoCursor(value.kind, c);
+            FfiConverterString.writeIntoCursor(value.plaintext, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterString.allocationSize(value.kind) +
+             FfiConverterString.allocationSize(value.plaintext);
             
         }
     };
@@ -119,12 +445,15 @@ const FfiConverterTypeDeviceIdentity = (() => {
 export enum MlsError_Tags {
     Failed = "Failed"
 }
+/**
+ * Error surfaced across the UniFFI bridge (never panics over FFI).
+ */
 export const MlsError = (() => {
 
     type Failed__interface = {
         tag: MlsError_Tags.Failed;
         inner: 
-Readonly<{reason: string}>
+Readonly<{message: string}>
     };
     class Failed_ extends UniffiError implements Failed__interface {
         /**
@@ -134,15 +463,15 @@ Readonly<{reason: string}>
         readonly [uniffiTypeNameSymbol] = "MlsError";
         readonly tag = MlsError_Tags.Failed;
         readonly inner: 
-Readonly<{reason: string}>;
+Readonly<{message: string}>;
         constructor(
-inner: {reason: string }) {
+inner: {message: string }) {
             super("MlsError", "Failed");
 
             this.inner = Object.freeze(inner);
         }
         static new(
-inner: {reason: string }): Failed_ {
+inner: {message: string }): Failed_ {
             return new Failed_(inner);
         }
 
@@ -154,7 +483,7 @@ inner: {reason: string }): Failed_ {
         }
 
         static getInner(obj: Failed_): 
-Readonly<{reason: string}> {
+Readonly<{message: string}> {
             return obj.inner;
         }
 
@@ -170,6 +499,9 @@ Readonly<{reason: string}> {
     });
 
 })();
+/**
+ * Error surfaced across the UniFFI bridge (never panics over FFI).
+ */
 export type MlsError = InstanceType<
     typeof MlsError['Failed']
 >;
@@ -180,7 +512,7 @@ const FfiConverterTypeMlsError = (() => {
     class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
         readFromCursor(c: UniffiCursor): TypeName {
             switch (c.readI32()) {
-                case 1: return new MlsError.Failed({reason: FfiConverterString.readFromCursor(c) });
+                case 1: return new MlsError.Failed({message: FfiConverterString.readFromCursor(c) });
                 default: throw new UniffiInternalError.UnexpectedEnumCase();
             }
         }
@@ -189,7 +521,7 @@ const FfiConverterTypeMlsError = (() => {
                 case MlsError_Tags.Failed: {
                     c.writeI32(1);
                     const inner = value.inner;
-                    FfiConverterString.writeIntoCursor(inner.reason, c);
+                    FfiConverterString.writeIntoCursor(inner.message, c);
                     return;
                 }
                 default:
@@ -202,7 +534,7 @@ const FfiConverterTypeMlsError = (() => {
                 case MlsError_Tags.Failed: {
                     const inner = value.inner;
                     let size = 4;
-                    size += FfiConverterString.allocationSize(inner.reason);
+                    size += FfiConverterString.allocationSize(inner.message);
                     return size;
                 }
                 default: throw new UniffiInternalError.UnexpectedEnumCase();
@@ -212,213 +544,11 @@ const FfiConverterTypeMlsError = (() => {
     return new FFIConverter();
 })();
 
-export interface MlsClientLike {
-    
-    decrypt(peerId: string, ciphertext: string) /*throws*/: string;
-    encrypt(peerId: string, plaintext: string) /*throws*/: string;
-    hasChat(peerId: string) /*throws*/: boolean;
-    identity() /*throws*/: DeviceIdentity;
-    joinChat(peerId: string, welcome: string) /*throws*/: void;
-    startChat(peerId: string, theirKeyPackage: string) /*throws*/: string;
-}
-/**
- * @deprecated Use `MlsClientLike` instead.
- */
-export type MlsClientInterface = MlsClientLike;
+// FfiConverter for Array<string>
+const FfiConverterSequenceString = new FfiConverterArray(FfiConverterString);
 
-
-export class MlsClient extends UniffiAbstractObject implements MlsClientLike {
-
-    readonly [uniffiTypeNameSymbol] = "MlsClient";
-    readonly [destructorGuardSymbol]: UniffiGcObject;
-    readonly [pointerLiteralSymbol]: UniffiHandle;
-    constructor(storagePath: string) /*throws*/ {
-        super();
-        const pointer =
-            uniffiCaller.rustCallWithError(
-            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
-            /*caller:*/ (callStatus) => {
-                return nativeModule().ubrn_uniffi_mls_core_fn_constructor_mlsclient_new(
-        FfiConverterString.lower(storagePath, nativeModule().rustbuffer_alloc),
-                callStatus);
-            },
-            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-    );
-        this[pointerLiteralSymbol] = pointer;
-        this[destructorGuardSymbol] = uniffiTypeMlsClientObjectFactory.bless(pointer);
-    }
-
-    
-
-    
-    decrypt(peerId: string, ciphertext: string): string /*throws*/ {
-    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
-            /*caller:*/ (callStatus) => {
-                return nativeModule().ubrn_uniffi_mls_core_fn_method_mlsclient_decrypt(
-                uniffiTypeMlsClientObjectFactory.clonePointer(this),
-        FfiConverterString.lower(peerId, nativeModule().rustbuffer_alloc),
-        FfiConverterString.lower(ciphertext, nativeModule().rustbuffer_alloc),
-                callStatus);
-            },
-            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-    );
-    try {
-        return FfiConverterString.lift(__rb);
-    } finally {
-        nativeModule().rustbuffer_free(__rb);
-    }
-    }
-    
-    encrypt(peerId: string, plaintext: string): string /*throws*/ {
-    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
-            /*caller:*/ (callStatus) => {
-                return nativeModule().ubrn_uniffi_mls_core_fn_method_mlsclient_encrypt(
-                uniffiTypeMlsClientObjectFactory.clonePointer(this),
-        FfiConverterString.lower(peerId, nativeModule().rustbuffer_alloc),
-        FfiConverterString.lower(plaintext, nativeModule().rustbuffer_alloc),
-                callStatus);
-            },
-            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-    );
-    try {
-        return FfiConverterString.lift(__rb);
-    } finally {
-        nativeModule().rustbuffer_free(__rb);
-    }
-    }
-    
-    hasChat(peerId: string): boolean /*throws*/ {
-    return FfiConverterBool.lift(uniffiCaller.rustCallWithError(
-            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
-            /*caller:*/ (callStatus) => {
-                return nativeModule().ubrn_uniffi_mls_core_fn_method_mlsclient_has_chat(
-                uniffiTypeMlsClientObjectFactory.clonePointer(this),
-        FfiConverterString.lower(peerId, nativeModule().rustbuffer_alloc),
-                callStatus);
-            },
-            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-    ));
-    }
-    
-    identity(): DeviceIdentity /*throws*/ {
-    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
-            /*caller:*/ (callStatus) => {
-                return nativeModule().ubrn_uniffi_mls_core_fn_method_mlsclient_identity(
-                uniffiTypeMlsClientObjectFactory.clonePointer(this),
-                callStatus);
-            },
-            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-    );
-    try {
-        return FfiConverterTypeDeviceIdentity.lift(__rb);
-    } finally {
-        nativeModule().rustbuffer_free(__rb);
-    }
-    }
-    
-    joinChat(peerId: string, welcome: string): void /*throws*/ {uniffiCaller.rustCallWithError(
-            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
-            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_mls_core_fn_method_mlsclient_join_chat(
-                uniffiTypeMlsClientObjectFactory.clonePointer(this),
-        FfiConverterString.lower(peerId, nativeModule().rustbuffer_alloc),
-        FfiConverterString.lower(welcome, nativeModule().rustbuffer_alloc),
-                callStatus);
-            },
-            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-    );
-    }
-    
-    startChat(peerId: string, theirKeyPackage: string): string /*throws*/ {
-    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-            /*liftError:*/ FfiConverterTypeMlsError.lift.bind(FfiConverterTypeMlsError),
-            /*caller:*/ (callStatus) => {
-                return nativeModule().ubrn_uniffi_mls_core_fn_method_mlsclient_start_chat(
-                uniffiTypeMlsClientObjectFactory.clonePointer(this),
-        FfiConverterString.lower(peerId, nativeModule().rustbuffer_alloc),
-        FfiConverterString.lower(theirKeyPackage, nativeModule().rustbuffer_alloc),
-                callStatus);
-            },
-            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-    );
-    try {
-        return FfiConverterString.lift(__rb);
-    } finally {
-        nativeModule().rustbuffer_free(__rb);
-    }
-    }
-    
-
-    uniffiDestroy(): void {
-        const ptr = (this as any)[destructorGuardSymbol];
-        if (ptr !== undefined) {
-            const pointer = uniffiTypeMlsClientObjectFactory.pointer(this);
-            uniffiTypeMlsClientObjectFactory.freePointer(pointer);
-            uniffiTypeMlsClientObjectFactory.unbless(ptr);
-            delete (this as any)[destructorGuardSymbol];
-        }
-    }
-
-    static instanceOf(obj_: any): obj_ is MlsClient {
-        return uniffiTypeMlsClientObjectFactory.isConcreteType(obj_);
-    }
-
-    
-}
-
-const uniffiTypeMlsClientObjectFactory: UniffiObjectFactory<MlsClientLike> = (() => {
-    
-    return {
-    create(pointer: UniffiHandle): MlsClientLike {
-        const instance = Object.create(MlsClient.prototype);
-        instance[pointerLiteralSymbol] = pointer;
-        instance[destructorGuardSymbol] = this.bless(pointer);
-        instance[uniffiTypeNameSymbol] = "MlsClient";
-        return instance;
-    },
-
-    
-    bless(p: UniffiHandle): UniffiGcObject {
-        return uniffiCaller.rustCall(
-            /*caller:*/ (status) =>
-                nativeModule().ubrn_uniffi_internal_fn_method_mlsclient_ffi__bless_pointer(p, status),
-            /*liftString:*/ FfiConverterString.lift
-        );
-    },
-
-    unbless(ptr_: UniffiGcObject) {
-        ptr_.markDestroyed();
-    },
-
-    pointer(obj_: MlsClientLike): UniffiHandle {
-        if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-            throw new UniffiInternalError.UnexpectedNullPointer();
-        }
-        return (obj_ as any)[pointerLiteralSymbol];
-    },
-
-    clonePointer(obj_: MlsClientLike): UniffiHandle {
-        const pointer = this.pointer(obj_);
-        return uniffiCaller.rustCall(
-            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_mls_core_fn_clone_mlsclient(pointer, callStatus),
-            /*liftString:*/ FfiConverterString.lift
-        );
-    },
-
-    freePointer(pointer: UniffiHandle): void {
-        uniffiCaller.rustCall(
-            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_mls_core_fn_free_mlsclient(pointer, callStatus),
-            /*liftString:*/ FfiConverterString.lift
-        );
-    },
-
-    isConcreteType(obj_: any): obj_ is MlsClientLike {
-        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "MlsClient";
-    },
-}})();
-const FfiConverterTypeMlsClient = new FfiConverterObject(uniffiTypeMlsClientObjectFactory);
+// FfiConverter for string | undefined
+const FfiConverterOptionalString = new FfiConverterOptional(FfiConverterString);
 
 
 /**
@@ -439,26 +569,38 @@ function uniffiEnsureInitialized() {
     if (bindingsContractVersion !== scaffoldingContractVersion) {
         throw new UniffiInternalError.ContractVersionMismatch(scaffoldingContractVersion, bindingsContractVersion);
     }
-    if (nativeModule().ubrn_uniffi_mls_core_checksum_constructor_mlsclient_new() !== 53857) {
-        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_constructor_mlsclient_new");
+    if (nativeModule().ubrn_uniffi_mls_core_checksum_func_mls_add_member() !== 58546) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_func_mls_add_member");
     }
-    if (nativeModule().ubrn_uniffi_mls_core_checksum_method_mlsclient_decrypt() !== 37977) {
-        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_method_mlsclient_decrypt");
+    if (nativeModule().ubrn_uniffi_mls_core_checksum_func_mls_create_group() !== 32867) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_func_mls_create_group");
     }
-    if (nativeModule().ubrn_uniffi_mls_core_checksum_method_mlsclient_encrypt() !== 15344) {
-        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_method_mlsclient_encrypt");
+    if (nativeModule().ubrn_uniffi_mls_core_checksum_func_mls_create_key_package() !== 32678) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_func_mls_create_key_package");
     }
-    if (nativeModule().ubrn_uniffi_mls_core_checksum_method_mlsclient_has_chat() !== 37957) {
-        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_method_mlsclient_has_chat");
+    if (nativeModule().ubrn_uniffi_mls_core_checksum_func_mls_delete_group() !== 63887) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_func_mls_delete_group");
     }
-    if (nativeModule().ubrn_uniffi_mls_core_checksum_method_mlsclient_identity() !== 2018) {
-        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_method_mlsclient_identity");
+    if (nativeModule().ubrn_uniffi_mls_core_checksum_func_mls_encrypt() !== 59902) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_func_mls_encrypt");
     }
-    if (nativeModule().ubrn_uniffi_mls_core_checksum_method_mlsclient_join_chat() !== 51412) {
-        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_method_mlsclient_join_chat");
+    if (nativeModule().ubrn_uniffi_mls_core_checksum_func_mls_export_state() !== 36751) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_func_mls_export_state");
     }
-    if (nativeModule().ubrn_uniffi_mls_core_checksum_method_mlsclient_start_chat() !== 15603) {
-        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_method_mlsclient_start_chat");
+    if (nativeModule().ubrn_uniffi_mls_core_checksum_func_mls_has_group() !== 28820) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_func_mls_has_group");
+    }
+    if (nativeModule().ubrn_uniffi_mls_core_checksum_func_mls_init() !== 4584) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_func_mls_init");
+    }
+    if (nativeModule().ubrn_uniffi_mls_core_checksum_func_mls_join_from_welcome() !== 2270) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_func_mls_join_from_welcome");
+    }
+    if (nativeModule().ubrn_uniffi_mls_core_checksum_func_mls_process_incoming() !== 6514) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_func_mls_process_incoming");
+    }
+    if (nativeModule().ubrn_uniffi_mls_core_checksum_func_run_alice_bob_demo() !== 31603) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mls_core_checksum_func_run_alice_bob_demo");
     }
 
     }
@@ -466,8 +608,10 @@ function uniffiEnsureInitialized() {
 export default Object.freeze({
   initialize: uniffiEnsureInitialized,
   converters: {
-    FfiConverterTypeDeviceIdentity,
-    FfiConverterTypeMlsClient,
+    FfiConverterTypeAddMemberResult,
+    FfiConverterTypeDemoResult,
+    FfiConverterTypeIdentityKeys,
     FfiConverterTypeMlsError,
+    FfiConverterTypeProcessedResult,
   }
 });

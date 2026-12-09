@@ -4,7 +4,18 @@ import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-rou
 import { ApiError, getGroup } from "../lib/api";
 import type { GroupMember } from "../lib/types";
 import { AuthLoading, useRequireAuth } from "../lib/useRequireAuth";
-import { connectChat, type IncomingChatMessage, type SocketStatus } from "../lib/socket";
+import {
+  connectChat,
+  requestSession,
+  type IncomingChatMessage,
+  type SocketStatus,
+} from "../lib/socket";
+import {
+  createGroupSession,
+  groupConversationId,
+  hasSession,
+  isMlsAvailable,
+} from "../lib/mls";
 import { chatKey, recordMessage, setActiveConversation } from "../lib/chatStore";
 import { useTheme, webText } from "../lib/theme";
 import {
@@ -69,17 +80,23 @@ export default function GroupChatScreen() {
   const [modelStatus, setModelStatus] = useState<TranslateStatus>(getTranslateStatus);
   const [groupName, setGroupName] = useState(paramName);
   const [memberCount, setMemberCount] = useState(0);
+  const [secure, setSecure] = useState(false);
   const socketRef = useRef<ReturnType<typeof connectChat> | null>(null);
   const listRef = useRef<FlatList<ChatLine>>(null);
   const groupIdRef = useRef(groupId);
   const myLangRef = useRef(myLang);
   const namesRef = useRef<Record<string, string>>({});
+  const myIdRef = useRef<string | null>(null);
   const bottomInset = useKeyboardInset();
 
   useEffect(() => {
     groupIdRef.current = groupId;
     myLangRef.current = myLang;
   }, [groupId, myLang]);
+
+  useEffect(() => {
+    myIdRef.current = me?.internalId ?? null;
+  }, [me]);
 
   const rememberNames = useCallback((members: GroupMember[]) => {
     for (const member of members) {
@@ -101,6 +118,26 @@ export default function GroupChatScreen() {
       setMemberCount(data.members.length);
       rememberNames(data.members);
       setError(null);
+
+      // Groups use the same MLS session logic as 1-to-1 chats.
+      const conversationId = groupConversationId(groupId);
+      if (hasSession(conversationId)) {
+        setSecure(true);
+      } else if (data.members.length === 1) {
+        // Only member: start the group's MLS session now.
+        await createGroupSession(conversationId);
+        setSecure(hasSession(conversationId));
+      } else {
+        // Opened without a local session: ask an existing member (owners first) to add
+        // this device again.
+        const me = myIdRef.current;
+        const host =
+          data.members.find((m) => m.userId !== me && m.role === "owner") ??
+          data.members.find((m) => m.userId !== me);
+        if (host) {
+          void requestSession(conversationId, host.userId);
+        }
+      }
     } catch (err) {
       if (err instanceof ApiError && err.status === 404) {
         router.replace("/groups");
@@ -127,6 +164,15 @@ export default function GroupChatScreen() {
 
   useEffect(() => subscribeTranslateStatus(setModelStatus), []);
 
+  // Once the user is known, make sure this group has a local MLS session.
+  useEffect(() => {
+    if (!ready || !me) {
+      return;
+    }
+    const timer = setTimeout(() => void loadGroup(), 0);
+    return () => clearTimeout(timer);
+  }, [ready, me, loadGroup]);
+
   useEffect(() => {
     if (!ready || !me) {
       return;
@@ -147,11 +193,22 @@ export default function GroupChatScreen() {
         if (socketError.code === "no_group") {
           setError("You're not in this group.");
           router.replace("/groups");
+        } else if (socketError.code === "decrypt_failed") {
+          setError("A message could not be decrypted.");
+        } else if (socketError.code === "no_session") {
+          setError("Setting up the secure session. A message may have been missed.");
         }
       },
       onEvent(event) {
         if (event.type === "group_update" && event.groupId === groupIdRef.current) {
           void loadGroup();
+        }
+        if (
+          event.type === "session_ready" &&
+          event.conversationId === groupConversationId(groupIdRef.current)
+        ) {
+          setSecure(true);
+          setError(null);
         }
       },
       onMessage(message: IncomingChatMessage) {
@@ -206,8 +263,14 @@ export default function GroupChatScreen() {
       return;
     }
     const sent = socketRef.current?.sendGroupMessage(groupId, text, myLang);
-    if (!sent) {
-      setError("Not connected. Everyone in the group needs to be online.");
+    if (sent !== "sent") {
+      setError(
+        !isMlsAvailable()
+          ? "Encrypted messaging is only available in the Android app."
+          : sent === "no_session"
+            ? "The secure group session is still being set up. Try again in a moment."
+            : "Not connected. Everyone in the group needs to be online."
+      );
       return;
     }
     const ts = Date.now();
@@ -275,7 +338,7 @@ export default function GroupChatScreen() {
         onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
         ListEmptyComponent={
           <Text style={[styles.empty, { color: colors.muted, backgroundColor: colors.card }, webText]}>
-            Messages stay in this session only. Everyone in the group must be online.
+            Messages are end-to-end encrypted and stay on your devices. Everyone in the group must be online.
           </Text>
         }
         renderItem={({ item }) => (
@@ -295,7 +358,7 @@ export default function GroupChatScreen() {
         value={draft}
         onChangeText={setDraft}
         onSend={onSend}
-        disabled={!draft.trim() || status !== "open"}
+        disabled={!draft.trim() || status !== "open" || !secure}
         bottomInset={bottomInset}
       />
     </View>

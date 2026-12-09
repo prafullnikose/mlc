@@ -168,7 +168,7 @@ export function getIncomingGroupInvites() {
 }
 
 export function acceptGroupInvite(id: string) {
-  return api<{ groupId: string; groupName: string }>(`/groups/invites/${id}/accept`, {
+  return api<{ groupId: string; groupName: string; inviterId: string }>(`/groups/invites/${id}/accept`, {
     method: "POST",
   });
 }
@@ -198,4 +198,18 @@ export function leaveGroup(groupId: string, newOwnerUsername?: string) {
     method: "POST",
     body: JSON.stringify(newOwnerUsername ? { newOwnerUsername } : {}),
   });
+}
+
+/** Registers this device's PUBLIC MLS key. The private key never leaves the device. */
+export function registerDevice(deviceId: string, publicKey: string) {
+  return api<{ ok: true }>("/devices/register", {
+    method: "POST",
+    body: JSON.stringify({ deviceId, publicKey }),
+  });
+}
+
+export function getUserDevices(userId: string) {
+  return api<{ devices: { deviceId: string; publicKey: string; lastSeen: string }[] }>(
+    `/devices/${encodeURIComponent(userId)}`
+  );
 }

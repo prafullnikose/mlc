@@ -1,0 +1,103 @@
+{
+  "buildFiles": [
+    "D:\\ba1-lite-cml\\app\\node_modules\\@react-native-async-storage\\async-storage\\android\\build\\generated\\source\\codegen\\jni\\CMakeLists.txt",
+    "D:\\ba1-lite-cml\\app\\node_modules\\@react-native-google-signin\\google-signin\\android\\build\\generated\\source\\codegen\\jni\\CMakeLists.txt",
+    "D:\\ba1-lite-cml\\app\\node_modules\\llama.rn\\android\\build\\generated\\source\\codegen\\jni\\CMakeLists.txt",
+    "D:\\ba1-lite-cml\\app\\node_modules\\react-native-gesture-handler\\android\\CMakeLists.txt",
+    "D:\\ba1-lite-cml\\app\\node_modules\\react-native-reanimated\\Common\\NativeView\\CMakeLists.txt",
+    "D:\\ba1-lite-cml\\app\\node_modules\\react-native-safe-area-context\\android\\src\\main\\jni\\CMakeLists.txt",
+    "D:\\ba1-lite-cml\\app\\node_modules\\react-native-screens\\android\\src\\main\\jni\\CMakeLists.txt",
+    "D:\\ba1-lite-cml\\app\\node_modules\\react-native-worklets\\android\\build\\generated\\source\\codegen\\jni\\CMakeLists.txt",
+    "D:\\ba1-lite-cml\\app\\node_modules\\react-native\\ReactAndroid\\cmake-utils\\default-app-setup\\CMakeLists.txt",
+    "D:\\ba1-lite-cml\\crypto\\mls-rn\\android\\build\\generated\\source\\codegen\\jni\\CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "C:\\Users\\Prafull.Nikose\\AppData\\Local\\Android\\Sdk\\cmake\\3.31.6\\bin\\ninja.exe",
+      "-C",
+      "D:\\ba1-lite-cml\\app\\c\\Debug\\3p1t1n16\\arm64-v8a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "C:\\Users\\Prafull.Nikose\\AppData\\Local\\Android\\Sdk\\cmake\\3.31.6\\bin\\ninja.exe",
+    "-C",
+    "D:\\ba1-lite-cml\\app\\c\\Debug\\3p1t1n16\\arm64-v8a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "react_codegen_rnreanimated::@8afabad14bfffa3f8b9a": {
+      "artifactName": "react_codegen_rnreanimated",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "react_codegen_safeareacontext::@7984cd80db47aa7b952a": {
+      "artifactName": "react_codegen_safeareacontext",
+      "abi": "arm64-v8a",
+      "output": "D:\\ba1-lite-cml\\app\\android\\app\\build\\intermediates\\cxx\\Debug\\3p1t1n16\\obj\\arm64-v8a\\libreact_codegen_safeareacontext.so",
+      "runtimeFiles": [
+        "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\0a502b746dfda44e2480cf51052837b1\\transformed\\fbjni-0.7.0\\prefab\\modules\\fbjni\\libs\\android.arm64-v8a\\libfbjni.so",
+        "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\50fee3f010f433a3a374cb67747e9fe5\\transformed\\react-android-0.88.0-debug\\prefab\\modules\\jsi\\libs\\android.arm64-v8a\\libjsi.so",
+        "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\50fee3f010f433a3a374cb67747e9fe5\\transformed\\react-android-0.88.0-debug\\prefab\\modules\\reactnative\\libs\\android.arm64-v8a\\libreactnative.so"
+      ]
+    },
+    "react_codegen_RNLlamaSpec::@3011804ba7033a5dd5ff": {
+      "artifactName": "react_codegen_RNLlamaSpec",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "react_codegen_rngesturehandler_codegen::@39f233abcd2c728bc6ec": {
+      "artifactName": "react_codegen_rngesturehandler_codegen",
+      "abi": "arm64-v8a",
+      "output": "D:\\ba1-lite-cml\\app\\android\\app\\build\\intermediates\\cxx\\Debug\\3p1t1n16\\obj\\arm64-v8a\\libreact_codegen_rngesturehandler_codegen.so",
+      "runtimeFiles": [
+        "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\0a502b746dfda44e2480cf51052837b1\\transformed\\fbjni-0.7.0\\prefab\\modules\\fbjni\\libs\\android.arm64-v8a\\libfbjni.so",
+        "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\50fee3f010f433a3a374cb67747e9fe5\\transformed\\react-android-0.88.0-debug\\prefab\\modules\\jsi\\libs\\android.arm64-v8a\\libjsi.so",
+        "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\50fee3f010f433a3a374cb67747e9fe5\\transformed\\react-android-0.88.0-debug\\prefab\\modules\\reactnative\\libs\\android.arm64-v8a\\libreactnative.so"
+      ]
+    },
+    "react_codegen_rnscreens::@25bcbd507e98d3a854ad": {
+      "artifactName": "react_codegen_rnscreens",
+      "abi": "arm64-v8a",
+      "output": "D:\\ba1-lite-cml\\app\\android\\app\\build\\intermediates\\cxx\\Debug\\3p1t1n16\\obj\\arm64-v8a\\libreact_codegen_rnscreens.so",
+      "runtimeFiles": [
+        "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\50fee3f010f433a3a374cb67747e9fe5\\transformed\\react-android-0.88.0-debug\\prefab\\modules\\reactnative\\libs\\android.arm64-v8a\\libreactnative.so",
+        "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\50fee3f010f433a3a374cb67747e9fe5\\transformed\\react-android-0.88.0-debug\\prefab\\modules\\jsi\\libs\\android.arm64-v8a\\libjsi.so",
+        "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\0a502b746dfda44e2480cf51052837b1\\transformed\\fbjni-0.7.0\\prefab\\modules\\fbjni\\libs\\android.arm64-v8a\\libfbjni.so"
+      ]
+    },
+    "appmodules::@6890427a1f51a3e7e1df": {
+      "artifactName": "appmodules",
+      "abi": "arm64-v8a",
+      "output": "D:\\ba1-lite-cml\\app\\android\\app\\build\\intermediates\\cxx\\Debug\\3p1t1n16\\obj\\arm64-v8a\\libappmodules.so",
+      "runtimeFiles": [
+        "D:\\ba1-lite-cml\\app\\android\\app\\build\\intermediates\\cxx\\Debug\\3p1t1n16\\obj\\arm64-v8a\\libreact_codegen_rngesturehandler_codegen.so",
+        "D:\\ba1-lite-cml\\app\\android\\app\\build\\intermediates\\cxx\\Debug\\3p1t1n16\\obj\\arm64-v8a\\libreact_codegen_safeareacontext.so",
+        "D:\\ba1-lite-cml\\app\\android\\app\\build\\intermediates\\cxx\\Debug\\3p1t1n16\\obj\\arm64-v8a\\libreact_codegen_rnscreens.so",
+        "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\0a502b746dfda44e2480cf51052837b1\\transformed\\fbjni-0.7.0\\prefab\\modules\\fbjni\\libs\\android.arm64-v8a\\libfbjni.so",
+        "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\50fee3f010f433a3a374cb67747e9fe5\\transformed\\react-android-0.88.0-debug\\prefab\\modules\\jsi\\libs\\android.arm64-v8a\\libjsi.so",
+        "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\50fee3f010f433a3a374cb67747e9fe5\\transformed\\react-android-0.88.0-debug\\prefab\\modules\\reactnative\\libs\\android.arm64-v8a\\libreactnative.so"
+      ]
+    },
+    "react_codegen_NativeMlsCoreSpec::@43b68d81e281bc66b09f": {
+      "artifactName": "react_codegen_NativeMlsCoreSpec",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "react_codegen_rnworklets::@68f58d84d4754f193387": {
+      "artifactName": "react_codegen_rnworklets",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "react_codegen_RNGoogleSignInCGen::@337b7b353bd94a4215c0": {
+      "artifactName": "react_codegen_RNGoogleSignInCGen",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "react_codegen_rnasyncstorage::@1596841e19ec5b9eeffe": {
+      "artifactName": "react_codegen_rnasyncstorage",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    }
+  }
+}

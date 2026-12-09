@@ -1,0 +1,1335 @@
+{
+	"globsDependent" : 
+	[
+		{
+			"expression" : "D:/ba1-lite-cml/app/android/app/build/generated/autolinking/src/main/jni/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/@react-native-async-storage/async-storage/android/build/generated/source/codegen/jni/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/@react-native-async-storage/async-storage/android/build/generated/source/codegen/jni/rnasyncstorage-generated.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/@react-native-async-storage/async-storage/android/build/generated/source/codegen/jni/react/renderer/components/rnasyncstorage/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/@react-native-async-storage/async-storage/android/build/generated/source/codegen/jni/react/renderer/components/rnasyncstorage/ComponentDescriptors.cpp",
+				"D:/ba1-lite-cml/app/node_modules/@react-native-async-storage/async-storage/android/build/generated/source/codegen/jni/react/renderer/components/rnasyncstorage/EventEmitters.cpp",
+				"D:/ba1-lite-cml/app/node_modules/@react-native-async-storage/async-storage/android/build/generated/source/codegen/jni/react/renderer/components/rnasyncstorage/Props.cpp",
+				"D:/ba1-lite-cml/app/node_modules/@react-native-async-storage/async-storage/android/build/generated/source/codegen/jni/react/renderer/components/rnasyncstorage/ShadowNodes.cpp",
+				"D:/ba1-lite-cml/app/node_modules/@react-native-async-storage/async-storage/android/build/generated/source/codegen/jni/react/renderer/components/rnasyncstorage/States.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/@react-native-google-signin/google-signin/android/build/generated/source/codegen/jni/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/@react-native-google-signin/google-signin/android/build/generated/source/codegen/jni/RNGoogleSignInCGen-generated.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/@react-native-google-signin/google-signin/android/build/generated/source/codegen/jni/react/renderer/components/RNGoogleSignInCGen/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/@react-native-google-signin/google-signin/android/build/generated/source/codegen/jni/react/renderer/components/RNGoogleSignInCGen/ComponentDescriptors.cpp",
+				"D:/ba1-lite-cml/app/node_modules/@react-native-google-signin/google-signin/android/build/generated/source/codegen/jni/react/renderer/components/RNGoogleSignInCGen/EventEmitters.cpp",
+				"D:/ba1-lite-cml/app/node_modules/@react-native-google-signin/google-signin/android/build/generated/source/codegen/jni/react/renderer/components/RNGoogleSignInCGen/Props.cpp",
+				"D:/ba1-lite-cml/app/node_modules/@react-native-google-signin/google-signin/android/build/generated/source/codegen/jni/react/renderer/components/RNGoogleSignInCGen/ShadowNodes.cpp",
+				"D:/ba1-lite-cml/app/node_modules/@react-native-google-signin/google-signin/android/build/generated/source/codegen/jni/react/renderer/components/RNGoogleSignInCGen/States.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/llama.rn/android/build/generated/source/codegen/jni/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/llama.rn/android/build/generated/source/codegen/jni/RNLlamaSpec-generated.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/llama.rn/android/build/generated/source/codegen/jni/react/renderer/components/RNLlamaSpec/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/llama.rn/android/build/generated/source/codegen/jni/react/renderer/components/RNLlamaSpec/ComponentDescriptors.cpp",
+				"D:/ba1-lite-cml/app/node_modules/llama.rn/android/build/generated/source/codegen/jni/react/renderer/components/RNLlamaSpec/EventEmitters.cpp",
+				"D:/ba1-lite-cml/app/node_modules/llama.rn/android/build/generated/source/codegen/jni/react/renderer/components/RNLlamaSpec/Props.cpp",
+				"D:/ba1-lite-cml/app/node_modules/llama.rn/android/build/generated/source/codegen/jni/react/renderer/components/RNLlamaSpec/ShadowNodes.cpp",
+				"D:/ba1-lite-cml/app/node_modules/llama.rn/android/build/generated/source/codegen/jni/react/renderer/components/RNLlamaSpec/States.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-reanimated/Common/NativeView/../../android/build/generated/source/codegen/jni/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native-reanimated/Common/NativeView/../../android/build/generated/source/codegen/jni/rnreanimated-generated.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-reanimated/Common/NativeView/../../android/build/generated/source/codegen/jni/react/renderer/components/rnreanimated/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native-reanimated/Common/NativeView/../../android/build/generated/source/codegen/jni/react/renderer/components/rnreanimated/ComponentDescriptors.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-reanimated/Common/NativeView/../../android/build/generated/source/codegen/jni/react/renderer/components/rnreanimated/EventEmitters.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-reanimated/Common/NativeView/../../android/build/generated/source/codegen/jni/react/renderer/components/rnreanimated/Props.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-reanimated/Common/NativeView/../../android/build/generated/source/codegen/jni/react/renderer/components/rnreanimated/ShadowNodes.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-reanimated/Common/NativeView/../../android/build/generated/source/codegen/jni/react/renderer/components/rnreanimated/States.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-reanimated/Common/NativeView/./*.cpp",
+			"listDirectories" : true,
+			"paths" : []
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-reanimated/Common/NativeView/./react/renderer/components/rnreanimated/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native-reanimated/Common/NativeView/./react/renderer/components/rnreanimated/REASharedTransitionBoundaryShadowNode.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-safe-area-context/android/src/main/jni/*.cpp",
+			"listDirectories" : true,
+			"paths" : []
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-safe-area-context/android/src/main/jni/../../../../common/cpp/react/renderer/components/safeareacontext/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native-safe-area-context/android/src/main/jni/../../../../common/cpp/react/renderer/components/safeareacontext/RNCSafeAreaViewShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-safe-area-context/android/src/main/jni/../../../../common/cpp/react/renderer/components/safeareacontext/RNCSafeAreaViewState.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-safe-area-context/android/src/main/jni/../../../build/generated/source/codegen/jni/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native-safe-area-context/android/src/main/jni/../../../build/generated/source/codegen/jni/safeareacontext-generated.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-safe-area-context/android/src/main/jni/../../../build/generated/source/codegen/jni/react/renderer/components/safeareacontext/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native-safe-area-context/android/src/main/jni/../../../build/generated/source/codegen/jni/react/renderer/components/safeareacontext/ComponentDescriptors.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-safe-area-context/android/src/main/jni/../../../build/generated/source/codegen/jni/react/renderer/components/safeareacontext/EventEmitters.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-safe-area-context/android/src/main/jni/../../../build/generated/source/codegen/jni/react/renderer/components/safeareacontext/Props.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-safe-area-context/android/src/main/jni/../../../build/generated/source/codegen/jni/react/renderer/components/safeareacontext/ShadowNodes.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-safe-area-context/android/src/main/jni/../../../build/generated/source/codegen/jni/react/renderer/components/safeareacontext/States.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/rnscreens.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSFormSheetHostShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSFormSheetHostState.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSFullWindowOverlayShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSModalScreenShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSSafeAreaViewShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSSafeAreaViewState.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSScreenShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSScreenShadowNodeCommitHook.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSScreenStackHeaderConfigShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSScreenStackHeaderConfigState.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSScreenStackHeaderSubviewShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSScreenStackHeaderSubviewState.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSScreenState.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSSplitScreenShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSStackHeaderConfigShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSStackHeaderConfigState.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSStackHeaderItemShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSStackHeaderItemState.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSStackHeaderSubviewShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSStackHeaderSubviewState.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSStackScreenShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSStackScreenState.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSTabsBottomAccessoryShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSTabsHostShadowNode.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/RNSTabsHostState.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../../common/cpp/react/renderer/components/rnscreens/utils/*.cpp",
+			"listDirectories" : true,
+			"paths" : []
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../build/generated/source/codegen/jni/react/renderer/components/rnscreens/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../build/generated/source/codegen/jni/react/renderer/components/rnscreens/ComponentDescriptors.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../build/generated/source/codegen/jni/react/renderer/components/rnscreens/EventEmitters.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../build/generated/source/codegen/jni/react/renderer/components/rnscreens/Props.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../build/generated/source/codegen/jni/react/renderer/components/rnscreens/ShadowNodes.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/../../../build/generated/source/codegen/jni/react/renderer/components/rnscreens/States.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-worklets/android/build/generated/source/codegen/jni/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native-worklets/android/build/generated/source/codegen/jni/rnworklets-generated.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-worklets/android/build/generated/source/codegen/jni/react/renderer/components/rnworklets/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native-worklets/android/build/generated/source/codegen/jni/react/renderer/components/rnworklets/ComponentDescriptors.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-worklets/android/build/generated/source/codegen/jni/react/renderer/components/rnworklets/EventEmitters.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-worklets/android/build/generated/source/codegen/jni/react/renderer/components/rnworklets/Props.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-worklets/android/build/generated/source/codegen/jni/react/renderer/components/rnworklets/ShadowNodes.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-worklets/android/build/generated/source/codegen/jni/react/renderer/components/rnworklets/States.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup/OnLoad.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/crypto/mls-rn/android/build/generated/source/codegen/jni/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/crypto/mls-rn/android/build/generated/source/codegen/jni/NativeMlsCoreSpec-generated.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/crypto/mls-rn/android/build/generated/source/codegen/jni/react/renderer/components/NativeMlsCoreSpec/*.cpp",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/crypto/mls-rn/android/build/generated/source/codegen/jni/react/renderer/components/NativeMlsCoreSpec/ComponentDescriptors.cpp",
+				"D:/ba1-lite-cml/crypto/mls-rn/android/build/generated/source/codegen/jni/react/renderer/components/NativeMlsCoreSpec/EventEmitters.cpp",
+				"D:/ba1-lite-cml/crypto/mls-rn/android/build/generated/source/codegen/jni/react/renderer/components/NativeMlsCoreSpec/Props.cpp",
+				"D:/ba1-lite-cml/crypto/mls-rn/android/build/generated/source/codegen/jni/react/renderer/components/NativeMlsCoreSpec/ShadowNodes.cpp",
+				"D:/ba1-lite-cml/crypto/mls-rn/android/build/generated/source/codegen/jni/react/renderer/components/NativeMlsCoreSpec/States.cpp"
+			]
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-gesture-handler/android/../shared/shadowNodes/*.cpp",
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native-gesture-handler/android/../shared/shadowNodes/react/renderer/components/rngesturehandler_codegen/RNGestureHandlerDetectorShadowNode.cpp"
+			],
+			"recurse" : true
+		},
+		{
+			"expression" : "D:/ba1-lite-cml/app/node_modules/react-native-gesture-handler/android/./build/generated/source/codegen/jni/*.cpp",
+			"paths" : 
+			[
+				"D:/ba1-lite-cml/app/node_modules/react-native-gesture-handler/android/./build/generated/source/codegen/jni/react/renderer/components/rngesturehandler_codegen/ComponentDescriptors.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-gesture-handler/android/./build/generated/source/codegen/jni/react/renderer/components/rngesturehandler_codegen/EventEmitters.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-gesture-handler/android/./build/generated/source/codegen/jni/react/renderer/components/rngesturehandler_codegen/Props.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-gesture-handler/android/./build/generated/source/codegen/jni/react/renderer/components/rngesturehandler_codegen/ShadowNodes.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-gesture-handler/android/./build/generated/source/codegen/jni/react/renderer/components/rngesturehandler_codegen/States.cpp",
+				"D:/ba1-lite-cml/app/node_modules/react-native-gesture-handler/android/./build/generated/source/codegen/jni/rngesturehandler_codegen-generated.cpp"
+			],
+			"recurse" : true
+		}
+	],
+	"inputs" : 
+	[
+		{
+			"path" : "CMakeLists.txt"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/ndk/27.1.12297006/build/cmake/android-legacy.toolchain.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/ndk/27.1.12297006/build/cmake/abis.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/ndk/27.1.12297006/build/cmake/platforms.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Determine.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android-Determine.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeSystem.cmake.in"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "D:/ba1-lite-cml/app/c/Debug/3p1t1n16/arm64-v8a/CMakeFiles/3.31.6/CMakeSystem.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeSystemSpecificInitialize.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Initialize.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android-Initialize.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Linux-Initialize.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Determine-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android/Determine-Compiler.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Determine-Compiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCompilerIdDetection.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/ADSP-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/ARMCC-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/ARMClang-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/AppleClang-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang-DetermineCompilerInternal.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Borland-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Bruce-C-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang-DetermineCompilerInternal.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Compaq-C-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Cray-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/CrayClang-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Embarcadero-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Fujitsu-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/GHS-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/GNU-C-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/HP-C-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/IAR-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/IBMClang-C-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Intel-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/LCC-C-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/MSVC-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/NVHPC-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/NVIDIA-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/OrangeC-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/PGI-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/PathScale-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/SCO-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/SDCC-C-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/SunPro-C-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/TI-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/TIClang-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Tasking-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Watcom-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/XL-C-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/XLClang-C-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/zOS-C-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeFindBinUtils.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang-FindBinUtils.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCCompiler.cmake.in"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "D:/ba1-lite-cml/app/c/Debug/3p1t1n16/arm64-v8a/CMakeFiles/3.31.6/CMakeCCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineCXXCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Determine-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android/Determine-Compiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCompilerIdDetection.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/ADSP-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/ARMCC-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/ARMClang-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/AppleClang-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang-DetermineCompilerInternal.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Borland-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang-DetermineCompilerInternal.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Cray-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/CrayClang-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Embarcadero-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Fujitsu-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/GHS-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/HP-CXX-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/IAR-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Intel-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/MSVC-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/NVHPC-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/NVIDIA-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/OrangeC-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/PGI-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/PathScale-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/SCO-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/TI-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/TIClang-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Tasking-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Watcom-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/XL-CXX-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeFindBinUtils.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang-FindBinUtils.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXCompiler.cmake.in"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "D:/ba1-lite-cml/app/c/Debug/3p1t1n16/arm64-v8a/CMakeFiles/3.31.6/CMakeCXXCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeSystemSpecificInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeGenericSystem.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeInitializeConfigs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Linux.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/UnixPaths.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeLanguageInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/CMakeCommonCompilerMacros.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/CMakeCommonCompilerMacros.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android-Clang.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/ndk/27.1.12297006/build/cmake/flags.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCommonLanguageInclude.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeTestCompilerCommon.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeParseImplicitIncludeInfo.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeParseImplicitLinkInfo.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeParseLibraryArchitecture.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeTestCompilerCommon.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCCompilerABI.c"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineCompilerSupport.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Internal/FeatureTesting.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCCompiler.cmake.in"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "D:/ba1-lite-cml/app/c/Debug/3p1t1n16/arm64-v8a/CMakeFiles/3.31.6/CMakeCCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Internal/CMakeCLinkerInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Internal/CMakeCommonLinkerInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Linker/LLD-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Linker/LLD.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Linker/GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Linker/Android-LLD-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Linker/Linux-LLD-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Linker/Linux-LLD.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Linker/Linux-GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Linker/GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeLanguageInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCommonLanguageInclude.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeTestCompilerCommon.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeParseImplicitIncludeInfo.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeParseImplicitLinkInfo.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeParseLibraryArchitecture.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeTestCompilerCommon.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineCompilerSupport.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Internal/FeatureTesting.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang-CXX-CXXImportStd.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Compiler/Clang-CXX-CXXImportStd.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXCompiler.cmake.in"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "D:/ba1-lite-cml/app/c/Debug/3p1t1n16/arm64-v8a/CMakeFiles/3.31.6/CMakeCXXCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Internal/CMakeCXXLinkerInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Internal/CMakeCommonLinkerInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Linker/LLD-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Linker/LLD.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Linker/Android-LLD-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Linker/Linux-LLD-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Linker/Linux-LLD.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/node_modules/react-native/ReactAndroid/cmake-utils/ReactNative-application.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/node_modules/react-native/ReactAndroid/cmake-utils/folly-flags.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/node_modules/react-native/ReactCommon/cmake-utils/react-native-flags.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CheckIPOSupported.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CheckIPOSupported/CMakeLists-CXX.txt.in"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CheckIPOSupported/foo.cpp"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CheckIPOSupported/main.cpp"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CheckIPOSupported/CMakeLists-C.txt.in"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CheckIPOSupported/foo.c"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/Prafull.Nikose/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CheckIPOSupported/main.c"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/c/Debug/3p1t1n16/prefab/arm64-v8a/prefab/lib/aarch64-linux-android/cmake/ReactAndroid/ReactAndroidConfigVersion.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/c/Debug/3p1t1n16/prefab/arm64-v8a/prefab/lib/aarch64-linux-android/cmake/ReactAndroid/ReactAndroidConfig.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/c/Debug/3p1t1n16/prefab/arm64-v8a/prefab/lib/aarch64-linux-android/cmake/fbjni/fbjniConfigVersion.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/c/Debug/3p1t1n16/prefab/arm64-v8a/prefab/lib/aarch64-linux-android/cmake/fbjni/fbjniConfig.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/android/app/build/generated/autolinking/src/main/jni/Android-autolinking.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/node_modules/@react-native-async-storage/async-storage/android/build/generated/source/codegen/jni/CMakeLists.txt"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/node_modules/@react-native-google-signin/google-signin/android/build/generated/source/codegen/jni/CMakeLists.txt"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/node_modules/llama.rn/android/build/generated/source/codegen/jni/CMakeLists.txt"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/node_modules/react-native-gesture-handler/android/CMakeLists.txt"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/crypto/mls-rn/android/build/generated/source/codegen/jni/CMakeLists.txt"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/node_modules/react-native-reanimated/Common/NativeView/CMakeLists.txt"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/node_modules/react-native-safe-area-context/android/src/main/jni/CMakeLists.txt"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/node_modules/react-native-screens/android/src/main/jni/CMakeLists.txt"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/ba1-lite-cml/app/node_modules/react-native-worklets/android/build/generated/source/codegen/jni/CMakeLists.txt"
+		}
+	],
+	"kind" : "cmakeFiles",
+	"paths" : 
+	{
+		"build" : "D:/ba1-lite-cml/app/c/Debug/3p1t1n16/arm64-v8a",
+		"source" : "D:/ba1-lite-cml/app/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup"
+	},
+	"version" : 
+	{
+		"major" : 1,
+		"minor" : 1
+	}
+}

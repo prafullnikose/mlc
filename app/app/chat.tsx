@@ -3,7 +3,13 @@ import { FlatList, StyleSheet, Text, View } from "react-native";
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { blockUser, getChats, unfriend } from "../lib/api";
 import { AuthLoading, useRequireAuth } from "../lib/useRequireAuth";
-import { connectChat, type IncomingChatMessage, type SocketStatus } from "../lib/socket";
+import {
+  connectChat,
+  requestSession,
+  type IncomingChatMessage,
+  type SocketStatus,
+} from "../lib/socket";
+import { dmConversationId, hasSession, isMlsAvailable } from "../lib/mls";
 import { chatKey, recordMessage, setActiveConversation } from "../lib/chatStore";
 import { useTheme, webText } from "../lib/theme";
 import {
@@ -55,8 +61,13 @@ function modelBannerText(current: TranslateStatus): string | null {
 export default function ChatScreen() {
   const router = useRouter();
   const colors = useTheme();
-  const params = useLocalSearchParams<{ to?: string | string[]; name?: string | string[] }>();
+  const params = useLocalSearchParams<{
+    to?: string | string[];
+    name?: string | string[];
+    chatId?: string | string[];
+  }>();
   const peerId = firstParam(params.to).trim();
+  const paramChatId = firstParam(params.chatId).trim();
   const peerName = firstParam(params.name).trim();
   const { me, ready } = useRequireAuth("chat");
   const [draft, setDraft] = useState("");
@@ -70,16 +81,34 @@ export default function ChatScreen() {
   const [confirmingUnfriend, setConfirmingUnfriend] = useState(false);
   const [unfriending, setUnfriending] = useState(false);
   const [blocked, setBlocked] = useState(false);
+  const [chatId, setChatId] = useState(paramChatId);
+  const [secure, setSecure] = useState(false);
   const socketRef = useRef<ReturnType<typeof connectChat> | null>(null);
   const listRef = useRef<FlatList<ChatLine>>(null);
   const peerIdRef = useRef(peerId);
   const myLangRef = useRef(myLang);
+  const chatIdRef = useRef(chatId);
   const bottomInset = useKeyboardInset();
 
   useEffect(() => {
     peerIdRef.current = peerId;
     myLangRef.current = myLang;
-  }, [peerId, myLang]);
+    chatIdRef.current = chatId;
+  }, [peerId, myLang, chatId]);
+
+  // The 1-to-1 MLS session for this chat (the same kind of session a group uses).
+  useEffect(() => {
+    if (!chatId || !peerId) {
+      return;
+    }
+    const conversationId = dmConversationId(chatId);
+    void Promise.resolve(hasSession(conversationId)).then(setSecure);
+    if (!hasSession(conversationId)) {
+      // Opened without a local session (e.g. app data was cleared): ask the peer to
+      // add this device to the MLS session again.
+      void requestSession(conversationId, peerId);
+    }
+  }, [chatId, peerId]);
 
   useFocusEffect(
     useCallback(() => {
@@ -97,6 +126,7 @@ export default function ChatScreen() {
             return;
           }
           setBlocked(item.blocked);
+          setChatId(item.chatId);
         })
         .catch(() => {
           /* Keep the open chat if the list refresh fails. */
@@ -128,6 +158,20 @@ export default function ChatScreen() {
       onError(socketError) {
         if (socketError.code === "no_chat") {
           setError("This chat is not open yet. Wait until the other person accepts your request.");
+        } else if (socketError.code === "decrypt_failed") {
+          setError("A message could not be decrypted.");
+        } else if (socketError.code === "no_session") {
+          setError("Setting up the secure session. A message may have been missed.");
+        }
+      },
+      onEvent(event) {
+        if (
+          event.type === "session_ready" &&
+          chatIdRef.current &&
+          event.conversationId === dmConversationId(chatIdRef.current)
+        ) {
+          setSecure(true);
+          setError(null);
         }
       },
       onMessage(message: IncomingChatMessage) {
@@ -184,9 +228,20 @@ export default function ChatScreen() {
     if (!text || !peerId || blocked) {
       return;
     }
-    const sent = socketRef.current?.sendMessage(peerId, text, myLang);
-    if (!sent) {
-      setError("Not connected. Both accounts need to be online.");
+    const sent = chatId
+      ? socketRef.current?.sendMessage(peerId, chatId, text, myLang)
+      : "no_session";
+    if (sent !== "sent") {
+      setError(
+        !isMlsAvailable()
+          ? "Encrypted messaging is only available in the Android app."
+          : sent === "no_session"
+            ? "The secure session is still being set up. Try again in a moment."
+            : "Not connected. Both accounts need to be online."
+      );
+      if (sent === "no_session" && chatId) {
+        void requestSession(dmConversationId(chatId), peerId);
+      }
       return;
     }
     const ts = Date.now();
@@ -295,7 +350,7 @@ export default function ChatScreen() {
         onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
         ListEmptyComponent={
           <Text style={[styles.empty, { color: colors.muted, backgroundColor: colors.card }, webText]}>
-            Messages stay in this session only. Both people must be online.
+            Messages are end-to-end encrypted and stay on your devices. Both people must be online.
           </Text>
         }
         renderItem={({ item }) => (
@@ -319,7 +374,7 @@ export default function ChatScreen() {
         value={draft}
         onChangeText={setDraft}
         onSend={onSend}
-        disabled={!draft.trim() || status !== "open" || blocked}
+        disabled={!draft.trim() || status !== "open" || blocked || !secure}
         inputDisabled={blocked}
         bottomInset={bottomInset}
       />

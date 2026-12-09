@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "NativeMlsCoreSpec_autolinked_build",
+		"source" : "D:/ba1-lite-cml/crypto/mls-rn/android/build/generated/source/codegen/jni"
+	}
+}

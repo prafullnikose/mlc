@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "RNLlamaSpec_autolinked_build",
+		"source" : "D:/ba1-lite-cml/app/node_modules/llama.rn/android/build/generated/source/codegen/jni"
+	}
+}

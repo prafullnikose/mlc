@@ -3,6 +3,8 @@ import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { acceptRequest, blockUser, declineRequest, getIncomingRequests } from "../../lib/api";
 import { refreshBadgeCounts } from "../../lib/badges";
+import { dmConversationId } from "../../lib/mls";
+import { requestSession } from "../../lib/socket";
 import type { IncomingContactRequest } from "../../lib/types";
 import { AuthLoading, useRequireAuth } from "../../lib/useRequireAuth";
 import { useTheme, webText } from "../../lib/theme";
@@ -45,9 +47,12 @@ export default function RequestsScreen() {
       const result = await acceptRequest(item.id);
       setRequests((prev) => prev.filter((row) => row.id !== item.id));
       void refreshBadgeCounts();
+      // 1-to-1 MLS handshake: the person who sent the request adds this device to the
+      // shared encrypted session (same flow groups use for accepted invites).
+      void requestSession(dmConversationId(result.chatId), result.peerId);
       router.push({
         pathname: "/chat",
-        params: { to: result.peerId, name: result.peerUsername },
+        params: { to: result.peerId, name: result.peerUsername, chatId: result.chatId },
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not accept that request.");

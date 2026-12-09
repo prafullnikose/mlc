@@ -9,11 +9,12 @@ import {
   getIncomingGroupInvites,
 } from "../../lib/api";
 import { refreshBadgeCounts } from "../../lib/badges";
+import { createGroupSession, groupConversationId } from "../../lib/mls";
 import { chatKey, usePreviews } from "../../lib/chatStore";
 import { formatListTime } from "../../lib/format";
 import type { GroupListItem, IncomingGroupInvite } from "../../lib/types";
 import { AuthLoading, useRequireAuth } from "../../lib/useRequireAuth";
-import { connectChat } from "../../lib/socket";
+import { connectChat, requestSession } from "../../lib/socket";
 import { useTheme, webText } from "../../lib/theme";
 import { ConfirmDialog } from "../../components/ui/Dialogs";
 import { PrimaryButton, SecondaryButton } from "../../components/ui/Buttons";
@@ -94,6 +95,8 @@ export default function GroupsScreen() {
     setCreateError(null);
     try {
       const group = await createGroup(value);
+      // The creator starts the group's MLS session; members are added as they accept.
+      await createGroupSession(groupConversationId(group.groupId));
       setName("");
       setCreatingOpen(false);
       router.push({
@@ -114,6 +117,8 @@ export default function GroupsScreen() {
       const result = await acceptGroupInvite(item.id);
       setInvites((prev) => prev.filter((row) => row.id !== item.id));
       void refreshBadgeCounts();
+      // Same MLS handshake as 1-to-1: the inviter adds this device to the group's session.
+      void requestSession(groupConversationId(result.groupId), result.inviterId);
       router.push({
         pathname: "/group",
         params: { id: result.groupId, name: result.groupName },

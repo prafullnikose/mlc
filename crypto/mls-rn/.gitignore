@@ -1,0 +1,4 @@
+# Build output
+android/build/
+android/.cxx/
+node_modules/

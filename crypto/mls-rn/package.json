@@ -1,0 +1,34 @@
+{
+  "name": "react-native-mls",
+  "version": "0.1.0",
+  "description": "UniFFI bridge to the Rust OpenMLS core (crypto/mls-core), Android arm64-v8a only",
+  "main": "src/index.tsx",
+  "types": "src/index.tsx",
+  "private": true,
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/local/multilingual-chat",
+  "author": "multilingual-chat",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/local/multilingual-chat.git"
+  },
+  "scripts": {
+    "ubrn:android": "ubrn build android --config ubrn.config.yaml --and-generate"
+  },
+  "dependencies": {
+    "@ubjs/core": "0.31.0-8",
+    "uniffi-bindgen-react-native": "0.31.0-8"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "codegenConfig": {
+    "name": "NativeMlsCoreSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.multilingualchat.mls"
+    }
+  }
+}

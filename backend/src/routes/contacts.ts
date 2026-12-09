@@ -7,6 +7,7 @@ import {
   createRequest,
   declineRequest,
   endFriendship,
+  getChatId,
   getIncomingRequests,
   getUserByUsername,
   isBlockedEitherWay,
@@ -90,7 +91,9 @@ contactsRouter.post("/contacts/search", requireAuth, rateLimit(), (req, res) => 
   res.json({
     username: found.username,
     relation,
-    ...(relation === "connected" ? { peerId: found.internalId } : {}),
+    ...(relation === "connected"
+      ? { peerId: found.internalId, chatId: getChatId(userId, found.internalId) ?? undefined }
+      : {}),
   });
 });
 
@@ -125,12 +128,23 @@ contactsRouter.post("/contacts/requests", requireAuth, rateLimit(), (req, res) =
     return;
   }
   if (result.relation === "connected") {
-    notifyUser(found.internalId, { type: "chat_opened", peerUsername: profile.username });
-    notifyUser(userId, { type: "chat_opened", peerUsername: found.username });
+    notifyUser(found.internalId, {
+      type: "chat_opened",
+      peerUsername: profile.username,
+      peerId: userId,
+      chatId: result.chatId,
+    });
+    notifyUser(userId, {
+      type: "chat_opened",
+      peerUsername: found.username,
+      peerId: found.internalId,
+      chatId: result.chatId,
+    });
     res.json({
       relation: "connected",
       username: found.username,
       peerId: found.internalId,
+      chatId: result.chatId,
     });
     return;
   }
@@ -176,6 +190,7 @@ contactsRouter.post("/contacts/requests/:id/accept", requireAuth, (req, res) => 
     type: "chat_opened",
     peerUsername: profile.username,
     peerId: userId,
+    chatId: result.chatId,
   });
   res.json(result);
 });

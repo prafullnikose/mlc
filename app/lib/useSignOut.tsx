@@ -4,6 +4,7 @@ import { ConfirmDialog } from "../components/ui/Dialogs";
 import { resetBadgeCounts } from "./badges";
 import { signOutGoogle } from "./auth/google";
 import { clearPreviews } from "./chatStore";
+import { resetMls } from "./mls";
 import { signOut } from "./session";
 
 /** Shared sign-out flow: a confirmation dialog, then session cleanup and a return to sign-in. */
@@ -22,6 +23,8 @@ export function useSignOut(): { request: () => void; dialog: ReactElement } {
       await signOut();
       await signOutGoogle();
       await clearPreviews();
+      // Drop this device's MLS identity and sessions; the next account gets a fresh one.
+      await resetMls();
       resetBadgeCounts();
       setConfirming(false);
       router.replace("/sign-in");
@@ -34,7 +37,7 @@ export function useSignOut(): { request: () => void; dialog: ReactElement } {
     <ConfirmDialog
       visible={confirming}
       title="Sign out?"
-      body="You will need to sign in again to use this account. Chat previews stored on this device will be cleared."
+      body="You will need to sign in again to use this account. Chat previews and encryption keys stored on this device will be cleared."
       confirmLabel="Sign out"
       busyLabel="Signing out…"
       busy={busy}

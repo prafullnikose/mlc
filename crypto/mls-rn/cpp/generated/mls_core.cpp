@@ -129,49 +129,49 @@ extern "C" {
     uint64_t callback_data, 
     UniffiForeignFutureResultVoid result
     );
-    /*handle*/ uint64_t uniffi_mls_core_fn_clone_mlsclient(
-        /*handle*/ uint64_t handle, 
+    RustBuffer uniffi_mls_core_fn_func_run_alice_bob_demo(RustCallStatus *uniffi_out_err
+    );
+    RustBuffer uniffi_mls_core_fn_func_mls_add_member(
+        RustBuffer conversation_id, 
+        RustBuffer key_package_hex, 
+        RustBuffer expected_public_key_hex, 
         RustCallStatus *uniffi_out_err
     );
-    void uniffi_mls_core_fn_free_mlsclient(
-        /*handle*/ uint64_t handle, 
+    void uniffi_mls_core_fn_func_mls_create_group(
+        RustBuffer conversation_id, 
         RustCallStatus *uniffi_out_err
     );
-    /*handle*/ uint64_t uniffi_mls_core_fn_constructor_mlsclient_new(
-        RustBuffer storage_path, 
+    RustBuffer uniffi_mls_core_fn_func_mls_create_key_package(RustCallStatus *uniffi_out_err
+    );
+    void uniffi_mls_core_fn_func_mls_delete_group(
+        RustBuffer conversation_id, 
         RustCallStatus *uniffi_out_err
     );
-    RustBuffer uniffi_mls_core_fn_method_mlsclient_decrypt(
-        /*handle*/ uint64_t ptr, 
-        RustBuffer peer_id, 
-        RustBuffer ciphertext, 
-        RustCallStatus *uniffi_out_err
-    );
-    RustBuffer uniffi_mls_core_fn_method_mlsclient_encrypt(
-        /*handle*/ uint64_t ptr, 
-        RustBuffer peer_id, 
+    RustBuffer uniffi_mls_core_fn_func_mls_encrypt(
+        RustBuffer conversation_id, 
         RustBuffer plaintext, 
         RustCallStatus *uniffi_out_err
     );
-    int8_t uniffi_mls_core_fn_method_mlsclient_has_chat(
-        /*handle*/ uint64_t ptr, 
-        RustBuffer peer_id, 
+    RustBuffer uniffi_mls_core_fn_func_mls_export_state(RustCallStatus *uniffi_out_err
+    );
+    int8_t uniffi_mls_core_fn_func_mls_has_group(
+        RustBuffer conversation_id, 
         RustCallStatus *uniffi_out_err
     );
-    RustBuffer uniffi_mls_core_fn_method_mlsclient_identity(
-        /*handle*/ uint64_t ptr, 
+    RustBuffer uniffi_mls_core_fn_func_mls_init(
+        RustBuffer device_id, 
+        RustBuffer key_pair_hex, 
+        RustBuffer state_hex, 
         RustCallStatus *uniffi_out_err
     );
-    void uniffi_mls_core_fn_method_mlsclient_join_chat(
-        /*handle*/ uint64_t ptr, 
-        RustBuffer peer_id, 
-        RustBuffer welcome, 
+    void uniffi_mls_core_fn_func_mls_join_from_welcome(
+        RustBuffer conversation_id, 
+        RustBuffer welcome_hex, 
         RustCallStatus *uniffi_out_err
     );
-    RustBuffer uniffi_mls_core_fn_method_mlsclient_start_chat(
-        /*handle*/ uint64_t ptr, 
-        RustBuffer peer_id, 
-        RustBuffer their_key_package, 
+    RustBuffer uniffi_mls_core_fn_func_mls_process_incoming(
+        RustBuffer conversation_id, 
+        RustBuffer message_hex, 
         RustCallStatus *uniffi_out_err
     );
     RustBuffer ffi_mls_core_rustbuffer_alloc(
@@ -371,19 +371,27 @@ extern "C" {
         /*handle*/ uint64_t handle, 
         RustCallStatus *uniffi_out_err
     );
-    uint16_t uniffi_mls_core_checksum_method_mlsclient_decrypt(
+    uint16_t uniffi_mls_core_checksum_func_run_alice_bob_demo(
     );
-    uint16_t uniffi_mls_core_checksum_method_mlsclient_encrypt(
+    uint16_t uniffi_mls_core_checksum_func_mls_add_member(
     );
-    uint16_t uniffi_mls_core_checksum_method_mlsclient_has_chat(
+    uint16_t uniffi_mls_core_checksum_func_mls_create_group(
     );
-    uint16_t uniffi_mls_core_checksum_method_mlsclient_identity(
+    uint16_t uniffi_mls_core_checksum_func_mls_create_key_package(
     );
-    uint16_t uniffi_mls_core_checksum_method_mlsclient_join_chat(
+    uint16_t uniffi_mls_core_checksum_func_mls_delete_group(
     );
-    uint16_t uniffi_mls_core_checksum_method_mlsclient_start_chat(
+    uint16_t uniffi_mls_core_checksum_func_mls_encrypt(
     );
-    uint16_t uniffi_mls_core_checksum_constructor_mlsclient_new(
+    uint16_t uniffi_mls_core_checksum_func_mls_export_state(
+    );
+    uint16_t uniffi_mls_core_checksum_func_mls_has_group(
+    );
+    uint16_t uniffi_mls_core_checksum_func_mls_init(
+    );
+    uint16_t uniffi_mls_core_checksum_func_mls_join_from_welcome(
+    );
+    uint16_t uniffi_mls_core_checksum_func_mls_process_incoming(
     );
     uint32_t ffi_mls_core_uniffi_contract_version(
     );
@@ -1887,132 +1895,180 @@ NativeMlsCore::NativeMlsCore(
             return this->cpp_uniffi_internal_fn_func_ffi__read_string_from_buffer(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_fn_clone_mlsclient"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_fn_func_run_alice_bob_demo"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_clone_mlsclient"),
-        1,
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_func_run_alice_bob_demo"),
+        0,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_fn_clone_mlsclient(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_fn_func_run_alice_bob_demo(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_fn_free_mlsclient"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_fn_func_mls_add_member"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_free_mlsclient"),
-        1,
-        [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_fn_free_mlsclient(rt, thisVal, args, count);
-        }
-    );
-    props["ubrn_uniffi_mls_core_fn_constructor_mlsclient_new"] = jsi::Function::createFromHostFunction(
-        rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_constructor_mlsclient_new"),
-        1,
-        [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_fn_constructor_mlsclient_new(rt, thisVal, args, count);
-        }
-    );
-    props["ubrn_uniffi_mls_core_fn_method_mlsclient_decrypt"] = jsi::Function::createFromHostFunction(
-        rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_method_mlsclient_decrypt"),
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_func_mls_add_member"),
         3,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_fn_method_mlsclient_decrypt(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_fn_func_mls_add_member(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_fn_method_mlsclient_encrypt"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_fn_func_mls_create_group"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_method_mlsclient_encrypt"),
-        3,
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_func_mls_create_group"),
+        1,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_fn_method_mlsclient_encrypt(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_fn_func_mls_create_group(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_fn_method_mlsclient_has_chat"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_fn_func_mls_create_key_package"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_method_mlsclient_has_chat"),
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_func_mls_create_key_package"),
+        0,
+        [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
+            return this->cpp_uniffi_mls_core_fn_func_mls_create_key_package(rt, thisVal, args, count);
+        }
+    );
+    props["ubrn_uniffi_mls_core_fn_func_mls_delete_group"] = jsi::Function::createFromHostFunction(
+        rt,
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_func_mls_delete_group"),
+        1,
+        [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
+            return this->cpp_uniffi_mls_core_fn_func_mls_delete_group(rt, thisVal, args, count);
+        }
+    );
+    props["ubrn_uniffi_mls_core_fn_func_mls_encrypt"] = jsi::Function::createFromHostFunction(
+        rt,
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_func_mls_encrypt"),
         2,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_fn_method_mlsclient_has_chat(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_fn_func_mls_encrypt(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_fn_method_mlsclient_identity"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_fn_func_mls_export_state"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_method_mlsclient_identity"),
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_func_mls_export_state"),
+        0,
+        [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
+            return this->cpp_uniffi_mls_core_fn_func_mls_export_state(rt, thisVal, args, count);
+        }
+    );
+    props["ubrn_uniffi_mls_core_fn_func_mls_has_group"] = jsi::Function::createFromHostFunction(
+        rt,
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_func_mls_has_group"),
         1,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_fn_method_mlsclient_identity(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_fn_func_mls_has_group(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_fn_method_mlsclient_join_chat"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_fn_func_mls_init"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_method_mlsclient_join_chat"),
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_func_mls_init"),
         3,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_fn_method_mlsclient_join_chat(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_fn_func_mls_init(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_fn_method_mlsclient_start_chat"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_fn_func_mls_join_from_welcome"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_method_mlsclient_start_chat"),
-        3,
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_func_mls_join_from_welcome"),
+        2,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_fn_method_mlsclient_start_chat(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_fn_func_mls_join_from_welcome(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_checksum_method_mlsclient_decrypt"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_fn_func_mls_process_incoming"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_method_mlsclient_decrypt"),
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_fn_func_mls_process_incoming"),
+        2,
+        [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
+            return this->cpp_uniffi_mls_core_fn_func_mls_process_incoming(rt, thisVal, args, count);
+        }
+    );
+    props["ubrn_uniffi_mls_core_checksum_func_run_alice_bob_demo"] = jsi::Function::createFromHostFunction(
+        rt,
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_func_run_alice_bob_demo"),
         0,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_checksum_method_mlsclient_decrypt(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_checksum_func_run_alice_bob_demo(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_checksum_method_mlsclient_encrypt"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_checksum_func_mls_add_member"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_method_mlsclient_encrypt"),
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_func_mls_add_member"),
         0,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_checksum_method_mlsclient_encrypt(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_checksum_func_mls_add_member(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_checksum_method_mlsclient_has_chat"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_checksum_func_mls_create_group"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_method_mlsclient_has_chat"),
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_func_mls_create_group"),
         0,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_checksum_method_mlsclient_has_chat(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_checksum_func_mls_create_group(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_checksum_method_mlsclient_identity"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_checksum_func_mls_create_key_package"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_method_mlsclient_identity"),
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_func_mls_create_key_package"),
         0,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_checksum_method_mlsclient_identity(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_checksum_func_mls_create_key_package(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_checksum_method_mlsclient_join_chat"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_checksum_func_mls_delete_group"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_method_mlsclient_join_chat"),
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_func_mls_delete_group"),
         0,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_checksum_method_mlsclient_join_chat(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_checksum_func_mls_delete_group(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_checksum_method_mlsclient_start_chat"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_checksum_func_mls_encrypt"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_method_mlsclient_start_chat"),
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_func_mls_encrypt"),
         0,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_checksum_method_mlsclient_start_chat(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_checksum_func_mls_encrypt(rt, thisVal, args, count);
         }
     );
-    props["ubrn_uniffi_mls_core_checksum_constructor_mlsclient_new"] = jsi::Function::createFromHostFunction(
+    props["ubrn_uniffi_mls_core_checksum_func_mls_export_state"] = jsi::Function::createFromHostFunction(
         rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_constructor_mlsclient_new"),
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_func_mls_export_state"),
         0,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_mls_core_checksum_constructor_mlsclient_new(rt, thisVal, args, count);
+            return this->cpp_uniffi_mls_core_checksum_func_mls_export_state(rt, thisVal, args, count);
+        }
+    );
+    props["ubrn_uniffi_mls_core_checksum_func_mls_has_group"] = jsi::Function::createFromHostFunction(
+        rt,
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_func_mls_has_group"),
+        0,
+        [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
+            return this->cpp_uniffi_mls_core_checksum_func_mls_has_group(rt, thisVal, args, count);
+        }
+    );
+    props["ubrn_uniffi_mls_core_checksum_func_mls_init"] = jsi::Function::createFromHostFunction(
+        rt,
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_func_mls_init"),
+        0,
+        [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
+            return this->cpp_uniffi_mls_core_checksum_func_mls_init(rt, thisVal, args, count);
+        }
+    );
+    props["ubrn_uniffi_mls_core_checksum_func_mls_join_from_welcome"] = jsi::Function::createFromHostFunction(
+        rt,
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_func_mls_join_from_welcome"),
+        0,
+        [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
+            return this->cpp_uniffi_mls_core_checksum_func_mls_join_from_welcome(rt, thisVal, args, count);
+        }
+    );
+    props["ubrn_uniffi_mls_core_checksum_func_mls_process_incoming"] = jsi::Function::createFromHostFunction(
+        rt,
+        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_mls_core_checksum_func_mls_process_incoming"),
+        0,
+        [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
+            return this->cpp_uniffi_mls_core_checksum_func_mls_process_incoming(rt, thisVal, args, count);
         }
     );
     props["ubrn_ffi_mls_core_uniffi_contract_version"] = jsi::Function::createFromHostFunction(
@@ -2021,14 +2077,6 @@ NativeMlsCore::NativeMlsCore(
         0,
         [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
             return this->cpp_ffi_mls_core_uniffi_contract_version(rt, thisVal, args, count);
-        }
-    );
-    props["ubrn_uniffi_internal_fn_method_mlsclient_ffi__bless_pointer"] = jsi::Function::createFromHostFunction(
-        rt,
-        jsi::PropNameID::forAscii(rt, "ubrn_uniffi_internal_fn_method_mlsclient_ffi__bless_pointer"),
-        1,
-        [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count) -> jsi::Value {
-            return this->cpp_uniffi_internal_fn_method_mlsclient_ffi__bless_pointer(rt, thisVal, args, count);
         }
     );
 
@@ -2184,31 +2232,31 @@ jsi::Value NativeMlsCore::cpp_uniffi_internal_fn_func_ffi__string_from_buffer(js
 
 jsi::Value NativeMlsCore::cpp_uniffi_internal_fn_func_ffi__read_string_from_buffer(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
     return uniffi_jsi::Bridging<std::string>::read_string_from_buffer(rt, args[0], args[1], args[2]);
-}jsi::Value NativeMlsCore::cpp_uniffi_internal_fn_method_mlsclient_ffi__bless_pointer(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
-    auto pointer = uniffi_jsi::Bridging<uint64_t>::fromJs(rt, callInvoker, args[0]);
-    auto static destructor = [](uint64_t p) {
-        RustCallStatus status = {0};
-        uniffi_mls_core_fn_free_mlsclient(p, &status);
-    };
-    auto ptrObj = std::make_shared<uniffi_jsi::DestructibleObject>(pointer, destructor);
-    auto obj = jsi::Object::createFromHostObject(rt, ptrObj);
-    return jsi::Value(rt, obj);
 }
 
 // Methods calling directly into the uniffi generated C API of the Rust crate.
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_clone_mlsclient(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_func_run_alice_bob_demo(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
         RustCallStatus status = uniffi::mls_core::Bridging<RustCallStatus>::rustSuccess(rt);
-        auto value = uniffi_mls_core_fn_clone_mlsclient(uniffi_jsi::Bridging</*handle*/ uint64_t>::fromJs(rt, callInvoker, args[0]), 
+        auto value = uniffi_mls_core_fn_func_run_alice_bob_demo(&status
+        );
+        uniffi::mls_core::Bridging<RustCallStatus>::copyIntoJs(rt, callInvoker, status, args[count - 1]);
+
+        
+        return uniffi::mls_core::Bridging<RustBuffer>::toJs(rt, callInvoker, value);
+}
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_func_mls_add_member(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+        RustCallStatus status = uniffi::mls_core::Bridging<RustCallStatus>::rustSuccess(rt);
+        auto value = uniffi_mls_core_fn_func_mls_add_member(uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[0]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[1]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[2]), 
             &status
         );
         uniffi::mls_core::Bridging<RustCallStatus>::copyIntoJs(rt, callInvoker, status, args[count - 1]);
 
         
-        return uniffi_jsi::Bridging</*handle*/ uint64_t>::toJs(rt, callInvoker, value);
+        return uniffi::mls_core::Bridging<RustBuffer>::toJs(rt, callInvoker, value);
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_free_mlsclient(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_func_mls_create_group(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
         RustCallStatus status = uniffi::mls_core::Bridging<RustCallStatus>::rustSuccess(rt);
-        uniffi_mls_core_fn_free_mlsclient(uniffi_jsi::Bridging</*handle*/ uint64_t>::fromJs(rt, callInvoker, args[0]), 
+        uniffi_mls_core_fn_func_mls_create_group(uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[0]), 
             &status
         );
         uniffi::mls_core::Bridging<RustCallStatus>::copyIntoJs(rt, callInvoker, status, args[count - 1]);
@@ -2216,19 +2264,28 @@ jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_free_mlsclient(jsi::Runtime& rt
         
         return jsi::Value::undefined();
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_constructor_mlsclient_new(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_func_mls_create_key_package(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
         RustCallStatus status = uniffi::mls_core::Bridging<RustCallStatus>::rustSuccess(rt);
-        auto value = uniffi_mls_core_fn_constructor_mlsclient_new(uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[0]), 
+        auto value = uniffi_mls_core_fn_func_mls_create_key_package(&status
+        );
+        uniffi::mls_core::Bridging<RustCallStatus>::copyIntoJs(rt, callInvoker, status, args[count - 1]);
+
+        
+        return uniffi::mls_core::Bridging<RustBuffer>::toJs(rt, callInvoker, value);
+}
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_func_mls_delete_group(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+        RustCallStatus status = uniffi::mls_core::Bridging<RustCallStatus>::rustSuccess(rt);
+        uniffi_mls_core_fn_func_mls_delete_group(uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[0]), 
             &status
         );
         uniffi::mls_core::Bridging<RustCallStatus>::copyIntoJs(rt, callInvoker, status, args[count - 1]);
 
         
-        return uniffi_jsi::Bridging</*handle*/ uint64_t>::toJs(rt, callInvoker, value);
+        return jsi::Value::undefined();
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_method_mlsclient_decrypt(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_func_mls_encrypt(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
         RustCallStatus status = uniffi::mls_core::Bridging<RustCallStatus>::rustSuccess(rt);
-        auto value = uniffi_mls_core_fn_method_mlsclient_decrypt(uniffi_jsi::Bridging</*handle*/ uint64_t>::fromJs(rt, callInvoker, args[0]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[1]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[2]), 
+        auto value = uniffi_mls_core_fn_func_mls_encrypt(uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[0]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[1]), 
             &status
         );
         uniffi::mls_core::Bridging<RustCallStatus>::copyIntoJs(rt, callInvoker, status, args[count - 1]);
@@ -2236,19 +2293,18 @@ jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_method_mlsclient_decrypt(jsi::R
         
         return uniffi::mls_core::Bridging<RustBuffer>::toJs(rt, callInvoker, value);
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_method_mlsclient_encrypt(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_func_mls_export_state(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
         RustCallStatus status = uniffi::mls_core::Bridging<RustCallStatus>::rustSuccess(rt);
-        auto value = uniffi_mls_core_fn_method_mlsclient_encrypt(uniffi_jsi::Bridging</*handle*/ uint64_t>::fromJs(rt, callInvoker, args[0]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[1]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[2]), 
-            &status
+        auto value = uniffi_mls_core_fn_func_mls_export_state(&status
         );
         uniffi::mls_core::Bridging<RustCallStatus>::copyIntoJs(rt, callInvoker, status, args[count - 1]);
 
         
         return uniffi::mls_core::Bridging<RustBuffer>::toJs(rt, callInvoker, value);
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_method_mlsclient_has_chat(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_func_mls_has_group(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
         RustCallStatus status = uniffi::mls_core::Bridging<RustCallStatus>::rustSuccess(rt);
-        auto value = uniffi_mls_core_fn_method_mlsclient_has_chat(uniffi_jsi::Bridging</*handle*/ uint64_t>::fromJs(rt, callInvoker, args[0]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[1]), 
+        auto value = uniffi_mls_core_fn_func_mls_has_group(uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[0]), 
             &status
         );
         uniffi::mls_core::Bridging<RustCallStatus>::copyIntoJs(rt, callInvoker, status, args[count - 1]);
@@ -2256,9 +2312,9 @@ jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_method_mlsclient_has_chat(jsi::
         
         return uniffi_jsi::Bridging<int8_t>::toJs(rt, callInvoker, value);
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_method_mlsclient_identity(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_func_mls_init(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
         RustCallStatus status = uniffi::mls_core::Bridging<RustCallStatus>::rustSuccess(rt);
-        auto value = uniffi_mls_core_fn_method_mlsclient_identity(uniffi_jsi::Bridging</*handle*/ uint64_t>::fromJs(rt, callInvoker, args[0]), 
+        auto value = uniffi_mls_core_fn_func_mls_init(uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[0]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[1]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[2]), 
             &status
         );
         uniffi::mls_core::Bridging<RustCallStatus>::copyIntoJs(rt, callInvoker, status, args[count - 1]);
@@ -2266,9 +2322,9 @@ jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_method_mlsclient_identity(jsi::
         
         return uniffi::mls_core::Bridging<RustBuffer>::toJs(rt, callInvoker, value);
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_method_mlsclient_join_chat(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_func_mls_join_from_welcome(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
         RustCallStatus status = uniffi::mls_core::Bridging<RustCallStatus>::rustSuccess(rt);
-        uniffi_mls_core_fn_method_mlsclient_join_chat(uniffi_jsi::Bridging</*handle*/ uint64_t>::fromJs(rt, callInvoker, args[0]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[1]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[2]), 
+        uniffi_mls_core_fn_func_mls_join_from_welcome(uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[0]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[1]), 
             &status
         );
         uniffi::mls_core::Bridging<RustCallStatus>::copyIntoJs(rt, callInvoker, status, args[count - 1]);
@@ -2276,9 +2332,9 @@ jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_method_mlsclient_join_chat(jsi:
         
         return jsi::Value::undefined();
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_method_mlsclient_start_chat(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_func_mls_process_incoming(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
         RustCallStatus status = uniffi::mls_core::Bridging<RustCallStatus>::rustSuccess(rt);
-        auto value = uniffi_mls_core_fn_method_mlsclient_start_chat(uniffi_jsi::Bridging</*handle*/ uint64_t>::fromJs(rt, callInvoker, args[0]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[1]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[2]), 
+        auto value = uniffi_mls_core_fn_func_mls_process_incoming(uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[0]), uniffi::mls_core::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[1]), 
             &status
         );
         uniffi::mls_core::Bridging<RustCallStatus>::copyIntoJs(rt, callInvoker, status, args[count - 1]);
@@ -2286,50 +2342,78 @@ jsi::Value NativeMlsCore::cpp_uniffi_mls_core_fn_method_mlsclient_start_chat(jsi
         
         return uniffi::mls_core::Bridging<RustBuffer>::toJs(rt, callInvoker, value);
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_method_mlsclient_decrypt(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
-        auto value = uniffi_mls_core_checksum_method_mlsclient_decrypt(
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_func_run_alice_bob_demo(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+        auto value = uniffi_mls_core_checksum_func_run_alice_bob_demo(
         );
 
         
         return uniffi_jsi::Bridging<uint16_t>::toJs(rt, callInvoker, value);
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_method_mlsclient_encrypt(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
-        auto value = uniffi_mls_core_checksum_method_mlsclient_encrypt(
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_func_mls_add_member(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+        auto value = uniffi_mls_core_checksum_func_mls_add_member(
         );
 
         
         return uniffi_jsi::Bridging<uint16_t>::toJs(rt, callInvoker, value);
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_method_mlsclient_has_chat(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
-        auto value = uniffi_mls_core_checksum_method_mlsclient_has_chat(
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_func_mls_create_group(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+        auto value = uniffi_mls_core_checksum_func_mls_create_group(
         );
 
         
         return uniffi_jsi::Bridging<uint16_t>::toJs(rt, callInvoker, value);
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_method_mlsclient_identity(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
-        auto value = uniffi_mls_core_checksum_method_mlsclient_identity(
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_func_mls_create_key_package(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+        auto value = uniffi_mls_core_checksum_func_mls_create_key_package(
         );
 
         
         return uniffi_jsi::Bridging<uint16_t>::toJs(rt, callInvoker, value);
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_method_mlsclient_join_chat(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
-        auto value = uniffi_mls_core_checksum_method_mlsclient_join_chat(
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_func_mls_delete_group(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+        auto value = uniffi_mls_core_checksum_func_mls_delete_group(
         );
 
         
         return uniffi_jsi::Bridging<uint16_t>::toJs(rt, callInvoker, value);
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_method_mlsclient_start_chat(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
-        auto value = uniffi_mls_core_checksum_method_mlsclient_start_chat(
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_func_mls_encrypt(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+        auto value = uniffi_mls_core_checksum_func_mls_encrypt(
         );
 
         
         return uniffi_jsi::Bridging<uint16_t>::toJs(rt, callInvoker, value);
 }
-jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_constructor_mlsclient_new(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
-        auto value = uniffi_mls_core_checksum_constructor_mlsclient_new(
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_func_mls_export_state(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+        auto value = uniffi_mls_core_checksum_func_mls_export_state(
+        );
+
+        
+        return uniffi_jsi::Bridging<uint16_t>::toJs(rt, callInvoker, value);
+}
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_func_mls_has_group(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+        auto value = uniffi_mls_core_checksum_func_mls_has_group(
+        );
+
+        
+        return uniffi_jsi::Bridging<uint16_t>::toJs(rt, callInvoker, value);
+}
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_func_mls_init(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+        auto value = uniffi_mls_core_checksum_func_mls_init(
+        );
+
+        
+        return uniffi_jsi::Bridging<uint16_t>::toJs(rt, callInvoker, value);
+}
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_func_mls_join_from_welcome(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+        auto value = uniffi_mls_core_checksum_func_mls_join_from_welcome(
+        );
+
+        
+        return uniffi_jsi::Bridging<uint16_t>::toJs(rt, callInvoker, value);
+}
+jsi::Value NativeMlsCore::cpp_uniffi_mls_core_checksum_func_mls_process_incoming(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
+        auto value = uniffi_mls_core_checksum_func_mls_process_incoming(
         );
 
         

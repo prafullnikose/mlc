@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "prefabPath": "D:\\dev-cache\\gradle\\caches\\modules-2\\files-2.1\\com.google.prefab\\cli\\2.1.0\\aa32fec809c44fa531f01dcfb739b5b3304d3050\\cli-2.1.0-all.jar",
+  "packages": [
+    "D:\\ba1-lite-cml\\app\\node_modules\\react-native-reanimated\\android\\build\\intermediates\\prefab_package\\debug\\prefab",
+    "D:\\ba1-lite-cml\\app\\node_modules\\react-native-worklets\\android\\build\\intermediates\\prefab_package\\debug\\prefab",
+    "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\50fee3f010f433a3a374cb67747e9fe5\\transformed\\react-android-0.88.0-debug\\prefab",
+    "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\8a3058c18626e99c6984f24bb77ada99\\transformed\\kolibri-android-0.2.3\\prefab",
+    "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\51c46b7488735cecbd09f413ee78a7f2\\transformed\\hermes-android-260318099.0.4-debug\\prefab",
+    "D:\\dev-cache\\gradle\\caches\\9.4.1\\transforms\\0a502b746dfda44e2480cf51052837b1\\transformed\\fbjni-0.7.0\\prefab"
+  ]
+}

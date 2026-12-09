@@ -112,11 +112,99 @@ export function initSchema(): void {
     );
     create index if not exists group_invites_to_idx
       on group_invites (to_id, status);
+    create table if not exists devices (
+      device_id text primary key,
+      user_id text not null references users(internal_id),
+      public_key text not null,
+      last_seen text not null default (datetime('now'))
+    );
+    create index if not exists devices_user_idx
+      on devices (user_id);
   `);
   const identityCols = db.prepare(`pragma table_info(identities)`).all() as { name: string }[];
   if (!identityCols.some((col) => col.name === "email")) {
     db.exec(`alter table identities add column email text`);
   }
+}
+
+export type DeviceInfo = {
+  deviceId: string;
+  userId: string;
+  publicKey: string;
+  lastSeen: string;
+};
+
+/**
+ * Stores a device's public MLS key. Only the public key is ever sent here; the private
+ * key stays on the device. A device id belongs to one account: re-registering it under a
+ * different account is refused (the app creates a fresh identity after sign-out).
+ */
+export function registerDevice(
+  deviceId: string,
+  userId: string,
+  publicKey: string
+): "ok" | "taken" {
+  const existing = getDb()
+    .prepare(`select user_id from devices where device_id = ?`)
+    .get(deviceId) as { user_id: string } | undefined;
+  if (existing && existing.user_id !== userId) {
+    return "taken";
+  }
+  if (existing) {
+    getDb()
+      .prepare(
+        `update devices set public_key = ?, last_seen = datetime('now') where device_id = ?`
+      )
+      .run(publicKey, deviceId);
+  } else {
+    getDb()
+      .prepare(`insert into devices (device_id, user_id, public_key) values (?, ?, ?)`)
+      .run(deviceId, userId, publicKey);
+  }
+  return "ok";
+}
+
+export function touchDevice(deviceId: string, userId: string): void {
+  getDb()
+    .prepare(
+      `update devices set last_seen = datetime('now') where device_id = ? and user_id = ?`
+    )
+    .run(deviceId, userId);
+}
+
+export function listUserDevices(userId: string): DeviceInfo[] {
+  const rows = getDb()
+    .prepare(
+      `select device_id, user_id, public_key, last_seen from devices
+       where user_id = ? order by last_seen desc`
+    )
+    .all(userId) as {
+    device_id: string;
+    user_id: string;
+    public_key: string;
+    last_seen: string;
+  }[];
+  return rows.map((row) => ({
+    deviceId: row.device_id,
+    userId: row.user_id,
+    publicKey: row.public_key,
+    lastSeen: row.last_seen,
+  }));
+}
+
+/** True when two accounts share a chat or at least one group (so they may see each other's keys). */
+export function sharesContext(a: string, b: string): boolean {
+  if (a === b || chatExists(a, b)) {
+    return true;
+  }
+  const row = getDb()
+    .prepare(
+      `select 1 as ok from group_members x
+       join group_members y on y.group_id = x.group_id
+       where x.user_id = ? and y.user_id = ? limit 1`
+    )
+    .get(a, b) as { ok: number } | undefined;
+  return Boolean(row);
 }
 
 function rowToProfile(row: {
@@ -416,6 +504,21 @@ function insertChat(a: string, b: string): string {
   return id;
 }
 
+export function getChatId(a: string, b: string): string | null {
+  const [userA, userB] = sortedPair(a, b);
+  const row = getDb()
+    .prepare(`select id from chats where user_a = ? and user_b = ?`)
+    .get(userA, userB) as { id: string } | undefined;
+  return row?.id ?? null;
+}
+
+export function getChatMembers(chatId: string): [string, string] | null {
+  const row = getDb()
+    .prepare(`select user_a, user_b from chats where id = ?`)
+    .get(chatId) as { user_a: string; user_b: string } | undefined;
+  return row ? [row.user_a, row.user_b] : null;
+}
+
 export function chatExists(a: string, b: string): boolean {
   const [userA, userB] = sortedPair(a, b);
   const row = getDb()
@@ -467,6 +570,7 @@ function reopenOutgoing(requestId: string): { relation: "outgoing_pending"; crea
 export function createRequest(fromId: string, toId: string): {
   relation: "outgoing_pending" | "connected" | "blocked";
   created: boolean;
+  chatId?: string;
 } {
   if (fromId === toId) {
     throw new Error("self");
@@ -475,7 +579,11 @@ export function createRequest(fromId: string, toId: string): {
     return { relation: "blocked", created: false };
   }
   if (chatExists(fromId, toId)) {
-    return { relation: "connected", created: false };
+    return {
+      relation: "connected",
+      created: false,
+      chatId: getChatId(fromId, toId) ?? undefined,
+    };
   }
 
   const incoming = getRequest(toId, fromId);
@@ -484,7 +592,7 @@ export function createRequest(fromId: string, toId: string): {
     if (accepted === "not_found" || accepted === "not_pending") {
       return { relation: "outgoing_pending", created: false };
     }
-    return { relation: "connected", created: false };
+    return { relation: "connected", created: false, chatId: accepted.chatId };
   }
 
   const outgoing = getRequest(fromId, toId);
@@ -754,7 +862,7 @@ export type CreateGroupInviteResult =
   | "full";
 
 export type AcceptGroupInviteResult =
-  | { groupId: string; groupName: string }
+  | { groupId: string; groupName: string; inviterId: string }
   | "not_found"
   | "not_pending"
   | "full";
@@ -1018,9 +1126,9 @@ export function acceptGroupInvite(
   userId: string
 ): AcceptGroupInviteResult {
   const row = getDb()
-    .prepare(`select id, group_id, to_id, status from group_invites where id = ?`)
+    .prepare(`select id, group_id, from_id, to_id, status from group_invites where id = ?`)
     .get(inviteId) as
-    | { id: string; group_id: string; to_id: string; status: string }
+    | { id: string; group_id: string; from_id: string; to_id: string; status: string }
     | undefined;
   if (!row || row.to_id !== userId) {
     return "not_found";
@@ -1031,7 +1139,7 @@ export function acceptGroupInvite(
   }
   if (row.status !== "pending") {
     if (row.status === "accepted" && getMemberRole(row.group_id, userId)) {
-      return { groupId: row.group_id, groupName: name };
+      return { groupId: row.group_id, groupName: name, inviterId: row.from_id };
     }
     return "not_pending";
   }
@@ -1041,7 +1149,7 @@ export function acceptGroupInvite(
         `update group_invites set status = 'accepted', responded_at = datetime('now') where id = ?`
       )
       .run(inviteId);
-    return { groupId: row.group_id, groupName: name };
+    return { groupId: row.group_id, groupName: name, inviterId: row.from_id };
   }
   if (countGroupMembers(row.group_id) >= GROUP_MEMBER_CAP) {
     return "full";
@@ -1058,7 +1166,7 @@ export function acceptGroupInvite(
         `insert or ignore into group_members (group_id, user_id, role) values (?, ?, 'member')`
       )
       .run(row.group_id, userId);
-    return { groupId: row.group_id, groupName: name };
+    return { groupId: row.group_id, groupName: name, inviterId: row.from_id };
   });
 }
 

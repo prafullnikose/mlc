@@ -1,0 +1,4 @@
+D:/ba1-lite-cml/app/c/Debug/3p1t1n16/arm64-v8a/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/foo.dir
+D:/ba1-lite-cml/app/c/Debug/3p1t1n16/arm64-v8a/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/boo.dir
+D:/ba1-lite-cml/app/c/Debug/3p1t1n16/arm64-v8a/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/edit_cache.dir
+D:/ba1-lite-cml/app/c/Debug/3p1t1n16/arm64-v8a/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,12 @@
+---
+rust:
+  directory: ../mls-core
+  manifestPath: Cargo.toml
+bindings:
+  cpp: cpp/generated
+  ts: src/generated
+android:
+  targets:
+    - arm64-v8a
+  apiLevel: 24
+  useSharedLibrary: true

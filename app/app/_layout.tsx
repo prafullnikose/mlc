@@ -1,9 +1,15 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { initAuth } from "../lib/session";
+import { initMls } from "../lib/mls";
 import { useTheme } from "../lib/theme";
 
 initAuth();
+
+// Module 5, Stage 3: on first launch this device generates its own MLS identity keypair
+// (private key stays in SecureStore). Its public key is registered with the backend once
+// the user is signed in, when the shared socket starts (see lib/socket.ts).
+void initMls();
 
 export default function RootLayout() {
   const colors = useTheme();

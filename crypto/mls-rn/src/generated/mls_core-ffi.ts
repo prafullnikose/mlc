@@ -67,24 +67,29 @@ interface NativeModuleInterface {
     ubrn_ffi_mls_core_rust_future_cancel_void(handle: bigint): void;
     ubrn_ffi_mls_core_rust_future_complete_void(handle: bigint, uniffi_out_err: UniffiRustCallStatus): void;
     ubrn_ffi_mls_core_rust_future_free_void(handle: bigint): void;
-    ubrn_uniffi_mls_core_fn_clone_mlsclient(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
-    ubrn_uniffi_mls_core_fn_free_mlsclient(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
-    ubrn_uniffi_mls_core_fn_constructor_mlsclient_new(storagePath: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
-    ubrn_uniffi_mls_core_fn_method_mlsclient_decrypt(uniffiSelf: bigint, peerId: Uint8Array, ciphertext: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
-    ubrn_uniffi_mls_core_fn_method_mlsclient_encrypt(uniffiSelf: bigint, peerId: Uint8Array, plaintext: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
-    ubrn_uniffi_mls_core_fn_method_mlsclient_has_chat(uniffiSelf: bigint, peerId: Uint8Array, uniffi_out_err: UniffiRustCallStatus): number;
-    ubrn_uniffi_mls_core_fn_method_mlsclient_identity(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
-    ubrn_uniffi_mls_core_fn_method_mlsclient_join_chat(uniffiSelf: bigint, peerId: Uint8Array, welcome: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
-    ubrn_uniffi_mls_core_fn_method_mlsclient_start_chat(uniffiSelf: bigint, peerId: Uint8Array, theirKeyPackage: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_mls_core_fn_func_mls_add_member(conversationId: Uint8Array, keyPackageHex: Uint8Array, expectedPublicKeyHex: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_mls_core_fn_func_mls_create_group(conversationId: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_mls_core_fn_func_mls_create_key_package(uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_mls_core_fn_func_mls_delete_group(conversationId: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_mls_core_fn_func_mls_encrypt(conversationId: Uint8Array, plaintext: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_mls_core_fn_func_mls_export_state(uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_mls_core_fn_func_mls_has_group(conversationId: Uint8Array, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_mls_core_fn_func_mls_init(deviceId: Uint8Array, keyPairHex: Uint8Array, stateHex: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_mls_core_fn_func_mls_join_from_welcome(conversationId: Uint8Array, welcomeHex: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_mls_core_fn_func_mls_process_incoming(conversationId: Uint8Array, messageHex: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_mls_core_fn_func_run_alice_bob_demo(uniffi_out_err: UniffiRustCallStatus): Uint8Array;
     ubrn_ffi_mls_core_uniffi_contract_version(): number;
-    ubrn_uniffi_mls_core_checksum_constructor_mlsclient_new(): number;
-    ubrn_uniffi_mls_core_checksum_method_mlsclient_decrypt(): number;
-    ubrn_uniffi_mls_core_checksum_method_mlsclient_encrypt(): number;
-    ubrn_uniffi_mls_core_checksum_method_mlsclient_has_chat(): number;
-    ubrn_uniffi_mls_core_checksum_method_mlsclient_identity(): number;
-    ubrn_uniffi_mls_core_checksum_method_mlsclient_join_chat(): number;
-    ubrn_uniffi_mls_core_checksum_method_mlsclient_start_chat(): number;
-    ubrn_uniffi_internal_fn_method_mlsclient_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_mls_core_checksum_func_mls_add_member(): number;
+    ubrn_uniffi_mls_core_checksum_func_mls_create_group(): number;
+    ubrn_uniffi_mls_core_checksum_func_mls_create_key_package(): number;
+    ubrn_uniffi_mls_core_checksum_func_mls_delete_group(): number;
+    ubrn_uniffi_mls_core_checksum_func_mls_encrypt(): number;
+    ubrn_uniffi_mls_core_checksum_func_mls_export_state(): number;
+    ubrn_uniffi_mls_core_checksum_func_mls_has_group(): number;
+    ubrn_uniffi_mls_core_checksum_func_mls_init(): number;
+    ubrn_uniffi_mls_core_checksum_func_mls_join_from_welcome(): number;
+    ubrn_uniffi_mls_core_checksum_func_mls_process_incoming(): number;
+    ubrn_uniffi_mls_core_checksum_func_run_alice_bob_demo(): number;
     // Codegen call sites use these via `nativeModule().rustbuffer_alloc(...)`
     // and `nativeModule().rustbuffer_free(...)`. The JSI host object exposes
     // them as properties; see `props["rustbuffer_alloc"]` / `props["rustbuffer_free"]`
